@@ -1061,7 +1061,7 @@
     },
     "backslash": {
       "type": "STRING",
-      "value": "\\"
+      "value": "\\\\"
     },
     "setminus": {
       "type": "STRING",

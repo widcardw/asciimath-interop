@@ -204,7 +204,7 @@
     "star": { "token": "star", "alias": ["***"], "tex": "\\star" },
     "ast": { "token": "ast", "alias": ["**"], "tex": "\\ast" },
     "slash": { "token": "//", "tex": "/" },
-    "backslash": { "token": "\\\\", "tex": "\\\\" },
+    "backslash": { "token": "\\\\", "tex": "\\setminus" },
     "setminus": { "token": "setminus", "tex": "\\setminus" },
     "ltimes": { "token": "|><", "alias": ["ltimes"], "tex": "\\ltimes" },
     "rtimes": { "token": "><|", "alias": ["rtimes"], "tex": "\\rtimes" },
@@ -259,18 +259,18 @@
   },
 
   "ascii_escape": {
-    "ascii_hash": { "token": "\\\\#", "tex": "#" },
-    "ascii_and": { "token": "\\\\&", "tex": "\\&" },
+    "ascii_hash": { "token": "\\#", "tex": "#" },
+    "ascii_and": { "token": "\\&", "tex": "\\&" },
     "ascii_percent": { "token": "%", "tex": "\\%" },
-    "ascii_at": { "token": "\\\\@", "tex": "@" },
-    "ascii_underline": { "token": "\\\\_", "tex": "\\_" },
-    "ascii_caret": { "token": "\\\\^", "tex": "\\^" },
-    "ascii_dollar": { "token": "\\\\$", "tex": "\\$" },
-    "ascii_space": { "token": "\\\\ ", "tex": "\\ " },
-    "ascii_comma_space": { "token": "\\\\,", "tex": "\\," },
-    "ascii_semi_space": { "token": "\\\\;", "tex": "\\;" },
-    "ascii_colon_space": { "token": "\\\\:", "tex": "\\:" },
-    "ascii_exclaim_space": { "token": "\\\\!", "tex": "\\!" }
+    "ascii_at": { "token": "\\@", "tex": "@" },
+    "ascii_underline": { "token": "\\_", "tex": "\\_" },
+    "ascii_caret": { "token": "\\^", "tex": "\\^" },
+    "ascii_dollar": { "token": "\\$", "tex": "\\$" },
+    "ascii_space": { "token": "\\ ", "tex": "\\ " },
+    "ascii_comma_space": { "token": "\\,", "tex": "\\," },
+    "ascii_semi_space": { "token": "\\;", "tex": "\\;" },
+    "ascii_colon_space": { "token": "\\:", "tex": "\\:" },
+    "ascii_exclaim_space": { "token": "\\!", "tex": "\\!" }
   },
 
   "misc_symbols": {
@@ -286,7 +286,7 @@
     "therefore": { "token": "therefore", "alias": [":."], "tex": "\\therefore" },
     "because": { "token": "because", "alias": [":'"], "tex": "\\because" },
     "angle": { "token": "angle", "alias": ["/_"], "tex": "\\angle" },
-    "triangle": { "token": "triangle", "alias": ["/_\\\\"], "tex": "\\triangle" }
+    "triangle": { "token": "triangle", "alias": ["/_\\"], "tex": "\\triangle" }
   },
 
   "left_bracket": {

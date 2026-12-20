@@ -549,3 +549,6 @@
 
 - input: root 4 x^5
   expected: \sqrt[4]{x^{5}}
+
+- input: S \\ {1}
+  expected: S \setminus \left\lbrace 1\right\rbrace

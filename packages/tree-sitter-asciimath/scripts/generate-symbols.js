@@ -18,6 +18,12 @@ function escapeQuote(str) {
   return str.replace(/'/g, '\\\'');
 }
 
+// Use JavaScript's own string serializer so backslashes in tokens are emitted
+// as escapes rather than being interpreted by the generated JS file.
+function quoteLiteral(value) {
+  return JSON.stringify(value);
+}
+
 // generate `categories.js` (for validation and metadata)
 function generateCategories() {
   const categoriesPath = path.join(__dirname, '../identifiers/categories.js');
@@ -91,9 +97,9 @@ function generateCategoryFiles() {
         content += `  ${symbolName}: $ => /${symbolData.pattern}/,\n`;
       } else {
         if (symbolData.alias) {
-          content += `  ${symbolName}: $ => choice('${escapeQuote(symbolData.token)}', ${symbolData.alias.map(alias => `'${escapeQuote(alias)}'`).join(', ')}),\n`;
+          content += `  ${symbolName}: $ => choice(${quoteLiteral(symbolData.token)}, ${symbolData.alias.map(quoteLiteral).join(', ')}),\n`;
         } else if (symbolData.type !== "placeholder") {
-          content += `  ${symbolName}: $ => '${escapeQuote(symbolData.token)}',\n`;
+          content += `  ${symbolName}: $ => ${quoteLiteral(symbolData.token)},\n`;
         }
       }
     }

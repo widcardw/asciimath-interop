@@ -1,0 +1,22 @@
+==================
+Backslash set difference
+==================
+
+S \\ {1}
+
+---
+
+(source_file
+  (simple_expression
+    (identifier))
+  (simple_expression
+    (math_operators
+      (backslash)))
+  (simple_expression
+    (bracket_expr
+      (left_bracket
+        (lbrace))
+      (simple_expression
+        (number_symbol))
+      (right_bracket
+        (rbrace)))))

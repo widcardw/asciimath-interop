@@ -20,7 +20,7 @@ test.before(async () => {
   am = await createAsciiMath();
 });
 
-test('matches all 165 upstream LaTeX conversion cases', () => {
+test('matches all 166 upstream LaTeX conversion cases', () => {
   const source = readFileSync(
     path.resolve(
       path.dirname(fileURLToPath(import.meta.url)),
@@ -38,7 +38,7 @@ test('matches all 165 upstream LaTeX conversion cases', () => {
     }
   }
 
-  assert.equal(cases.length, 165);
+  assert.equal(cases.length, 166);
   assert.deepEqual(failures, []);
 });
 
