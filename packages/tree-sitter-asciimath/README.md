@@ -2,6 +2,11 @@
 
 > A *third-party* asciimath grammar for tree-sitter with LaTeX conversion support
 
+> **Repository note:** this project is now maintained in the
+> [`asciimath-interop`](https://github.com/widcardw/asciimath-interop)
+> monorepo under `packages/tree-sitter-asciimath`. Its earlier Git history is
+> preserved here. The former standalone repository is archived.
+
 [![npm version](https://img.shields.io/npm/v/tree-sitter-asciimath)](https://www.npmjs.com/package/tree-sitter-asciimath)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 

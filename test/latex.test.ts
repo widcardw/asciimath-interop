@@ -24,7 +24,7 @@ test('matches all 163 upstream LaTeX conversion cases', () => {
   const source = readFileSync(
     path.resolve(
       path.dirname(fileURLToPath(import.meta.url)),
-      'fixtures/upstream/common_cases.yml',
+      '../packages/tree-sitter-asciimath/bindings/test_cases/common_cases.yml',
     ),
     'utf8',
   );

@@ -1,5 +1,4 @@
 # Rust artifacts
-Cargo.lock
 target/
 
 # Node artifacts
@@ -32,16 +31,14 @@ dist/
 # Example dirs
 /examples/*/
 
-# Grammar volatiles
-*.wasm
+# Grammar build outputs (generated parser sources, identifiers and the
+# standalone grammar WASM are checked in for reproducible builds)
+bindings/wasm/pkg/
 *.obj
 *.o
 
 references/
 # temporary files
-identifiers/
-# upload src when everything is ready
-src/
 **/__pycache__/
 
 # Garbage
@@ -50,4 +47,3 @@ src/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-

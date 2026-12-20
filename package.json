@@ -21,7 +21,7 @@
   "files": [
     "dist",
     "vendor/rust-wasm",
-    "vendor/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
+    "packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
   ],
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-demo.mjs",

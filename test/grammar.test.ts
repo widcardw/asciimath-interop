@@ -14,7 +14,7 @@ interface CorpusCase {
 
 const corpusDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../vendor/tree-sitter-asciimath/test/corpus',
+  '../packages/tree-sitter-asciimath/test/corpus',
 );
 
 /**
@@ -66,7 +66,7 @@ let grammar: Parser;
 test.before(async () => {
   await Parser.init();
   const language = await Language.load(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../vendor/tree-sitter-asciimath/tree-sitter-asciimath.wasm'),
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm'),
   );
   grammar = new Parser();
   grammar.setLanguage(language);

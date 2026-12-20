@@ -12,7 +12,7 @@ interface CorpusCase {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = readFileSync(
-  path.join(root, 'test/fixtures/upstream/common_cases.yml'),
+  path.join(root, 'packages/tree-sitter-asciimath/bindings/test_cases/common_cases.yml'),
   'utf8',
 );
 const cases = load(source) as CorpusCase[];

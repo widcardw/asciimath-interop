@@ -1,0 +1,4054 @@
+[
+  {
+    "type": "Delta",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "Vert",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "angle",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "ascii_escape",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "ascii_and",
+          "named": true
+        },
+        {
+          "type": "ascii_at",
+          "named": true
+        },
+        {
+          "type": "ascii_caret",
+          "named": true
+        },
+        {
+          "type": "ascii_colon_space",
+          "named": true
+        },
+        {
+          "type": "ascii_comma_space",
+          "named": true
+        },
+        {
+          "type": "ascii_dollar",
+          "named": true
+        },
+        {
+          "type": "ascii_exclaim_space",
+          "named": true
+        },
+        {
+          "type": "ascii_hash",
+          "named": true
+        },
+        {
+          "type": "ascii_percent",
+          "named": true
+        },
+        {
+          "type": "ascii_semi_space",
+          "named": true
+        },
+        {
+          "type": "ascii_space",
+          "named": true
+        },
+        {
+          "type": "ascii_underline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ast",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bb",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "because",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bigEqual_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "big_equal_symbols",
+          "named": true
+        },
+        {
+          "type": "right_associative_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "big_equal_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "long_equal",
+          "named": true
+        },
+        {
+          "type": "x_right_arrow",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "binary_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "binary_symbols",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "binary_frac",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "binary_mid_symbols",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "binary_mid_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "slash_div",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "binary_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "atop",
+          "named": true
+        },
+        {
+          "type": "frac",
+          "named": true
+        },
+        {
+          "type": "over",
+          "named": true
+        },
+        {
+          "type": "root",
+          "named": true
+        },
+        {
+          "type": "stackrel",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "bowtie",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bracket_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "cc",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "cdot",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "cdots",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "circ",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "color_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "inner_frozen",
+          "named": true
+        },
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "literal_string",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "comma",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "complement",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "det_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "matrix_row_expr",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "diamond",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "differential_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "differential_symbols",
+          "named": true
+        },
+        {
+          "type": "right_associative_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "differential_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "dd",
+          "named": true
+        },
+        {
+          "type": "pp",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "div",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "downarrow",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "emptyset",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "factorial_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "factorial_symbols",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "factorial_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "double_factorial",
+          "named": true
+        },
+        {
+          "type": "factorial",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ge",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "gg",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "greek_letters",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "Alpha",
+          "named": true
+        },
+        {
+          "type": "Beta",
+          "named": true
+        },
+        {
+          "type": "Chi",
+          "named": true
+        },
+        {
+          "type": "Delta",
+          "named": true
+        },
+        {
+          "type": "Epsilon",
+          "named": true
+        },
+        {
+          "type": "Eta",
+          "named": true
+        },
+        {
+          "type": "Gamma",
+          "named": true
+        },
+        {
+          "type": "Iota",
+          "named": true
+        },
+        {
+          "type": "Kappa",
+          "named": true
+        },
+        {
+          "type": "Lambda",
+          "named": true
+        },
+        {
+          "type": "Mu",
+          "named": true
+        },
+        {
+          "type": "Nu",
+          "named": true
+        },
+        {
+          "type": "Omega",
+          "named": true
+        },
+        {
+          "type": "Omicron",
+          "named": true
+        },
+        {
+          "type": "Phi",
+          "named": true
+        },
+        {
+          "type": "Pi",
+          "named": true
+        },
+        {
+          "type": "Psi",
+          "named": true
+        },
+        {
+          "type": "Rho",
+          "named": true
+        },
+        {
+          "type": "Sigma",
+          "named": true
+        },
+        {
+          "type": "Tau",
+          "named": true
+        },
+        {
+          "type": "Theta",
+          "named": true
+        },
+        {
+          "type": "Upsilon",
+          "named": true
+        },
+        {
+          "type": "Xi",
+          "named": true
+        },
+        {
+          "type": "Zeta",
+          "named": true
+        },
+        {
+          "type": "alpha",
+          "named": true
+        },
+        {
+          "type": "beta",
+          "named": true
+        },
+        {
+          "type": "chi",
+          "named": true
+        },
+        {
+          "type": "delta",
+          "named": true
+        },
+        {
+          "type": "epsilon",
+          "named": true
+        },
+        {
+          "type": "eta",
+          "named": true
+        },
+        {
+          "type": "gamma",
+          "named": true
+        },
+        {
+          "type": "iota",
+          "named": true
+        },
+        {
+          "type": "kappa",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "mu",
+          "named": true
+        },
+        {
+          "type": "nu",
+          "named": true
+        },
+        {
+          "type": "omega",
+          "named": true
+        },
+        {
+          "type": "omicron",
+          "named": true
+        },
+        {
+          "type": "phi",
+          "named": true
+        },
+        {
+          "type": "pi",
+          "named": true
+        },
+        {
+          "type": "psi",
+          "named": true
+        },
+        {
+          "type": "rho",
+          "named": true
+        },
+        {
+          "type": "sigma",
+          "named": true
+        },
+        {
+          "type": "tau",
+          "named": true
+        },
+        {
+          "type": "theta",
+          "named": true
+        },
+        {
+          "type": "upsilon",
+          "named": true
+        },
+        {
+          "type": "varPhi",
+          "named": true
+        },
+        {
+          "type": "varepsilon",
+          "named": true
+        },
+        {
+          "type": "varphi",
+          "named": true
+        },
+        {
+          "type": "xi",
+          "named": true
+        },
+        {
+          "type": "zeta",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "gt",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "infty",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "italic",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "le",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "left_bracket",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "langle",
+          "named": true
+        },
+        {
+          "type": "lbrace",
+          "named": true
+        },
+        {
+          "type": "lbracket",
+          "named": true
+        },
+        {
+          "type": "lceil",
+          "named": true
+        },
+        {
+          "type": "lfloor",
+          "named": true
+        },
+        {
+          "type": "lparen",
+          "named": true
+        },
+        {
+          "type": "ltransparent",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "literal_string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "string_fragment",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ll",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "logic_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "and",
+          "named": true
+        },
+        {
+          "type": "bot",
+          "named": true
+        },
+        {
+          "type": "circArrLt",
+          "named": true
+        },
+        {
+          "type": "circArrRt",
+          "named": true
+        },
+        {
+          "type": "curvArrLt",
+          "named": true
+        },
+        {
+          "type": "curvArrRt",
+          "named": true
+        },
+        {
+          "type": "dash_gt",
+          "named": true
+        },
+        {
+          "type": "downarrow",
+          "named": true
+        },
+        {
+          "type": "else",
+          "named": true
+        },
+        {
+          "type": "exists_symbol",
+          "named": true
+        },
+        {
+          "type": "forall_symbol",
+          "named": true
+        },
+        {
+          "type": "if",
+          "named": true
+        },
+        {
+          "type": "iff",
+          "named": true
+        },
+        {
+          "type": "implies",
+          "named": true
+        },
+        {
+          "type": "long_left_arrow",
+          "named": true
+        },
+        {
+          "type": "long_left_dbl_arrow",
+          "named": true
+        },
+        {
+          "type": "long_right_dbl_arrow",
+          "named": true
+        },
+        {
+          "type": "lt_dash",
+          "named": true
+        },
+        {
+          "type": "lt_dash_gt",
+          "named": true
+        },
+        {
+          "type": "mapsto",
+          "named": true
+        },
+        {
+          "type": "models",
+          "named": true
+        },
+        {
+          "type": "n_left_right_arrow",
+          "named": true
+        },
+        {
+          "type": "not",
+          "named": true
+        },
+        {
+          "type": "not_dash_gt",
+          "named": true
+        },
+        {
+          "type": "not_iff",
+          "named": true
+        },
+        {
+          "type": "not_implies",
+          "named": true
+        },
+        {
+          "type": "not_lt_dash",
+          "named": true
+        },
+        {
+          "type": "or",
+          "named": true
+        },
+        {
+          "type": "otherwise",
+          "named": true
+        },
+        {
+          "type": "rightarrowtail",
+          "named": true
+        },
+        {
+          "type": "tilde_gt",
+          "named": true
+        },
+        {
+          "type": "top",
+          "named": true
+        },
+        {
+          "type": "twoheadrightarrow",
+          "named": true
+        },
+        {
+          "type": "uparrow",
+          "named": true
+        },
+        {
+          "type": "vdash",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lt",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "lt_dash",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "lt_dash_gt",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "ltimes",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "mapsto",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "math_constants",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "Arg",
+          "named": true
+        },
+        {
+          "type": "CC",
+          "named": true
+        },
+        {
+          "type": "Im",
+          "named": true
+        },
+        {
+          "type": "NN",
+          "named": true
+        },
+        {
+          "type": "QQ",
+          "named": true
+        },
+        {
+          "type": "RR",
+          "named": true
+        },
+        {
+          "type": "Re",
+          "named": true
+        },
+        {
+          "type": "Sup",
+          "named": true
+        },
+        {
+          "type": "ZZ",
+          "named": true
+        },
+        {
+          "type": "aleph",
+          "named": true
+        },
+        {
+          "type": "arccos",
+          "named": true
+        },
+        {
+          "type": "arcsin",
+          "named": true
+        },
+        {
+          "type": "arctan",
+          "named": true
+        },
+        {
+          "type": "arg",
+          "named": true
+        },
+        {
+          "type": "cos",
+          "named": true
+        },
+        {
+          "type": "cosh",
+          "named": true
+        },
+        {
+          "type": "cot",
+          "named": true
+        },
+        {
+          "type": "coth",
+          "named": true
+        },
+        {
+          "type": "csc",
+          "named": true
+        },
+        {
+          "type": "csch",
+          "named": true
+        },
+        {
+          "type": "det",
+          "named": true
+        },
+        {
+          "type": "dim",
+          "named": true
+        },
+        {
+          "type": "dt",
+          "named": true
+        },
+        {
+          "type": "dx",
+          "named": true
+        },
+        {
+          "type": "dy",
+          "named": true
+        },
+        {
+          "type": "dz",
+          "named": true
+        },
+        {
+          "type": "ell",
+          "named": true
+        },
+        {
+          "type": "emptyset",
+          "named": true
+        },
+        {
+          "type": "exp",
+          "named": true
+        },
+        {
+          "type": "gcd",
+          "named": true
+        },
+        {
+          "type": "grad",
+          "named": true
+        },
+        {
+          "type": "hbar",
+          "named": true
+        },
+        {
+          "type": "iiint",
+          "named": true
+        },
+        {
+          "type": "iint",
+          "named": true
+        },
+        {
+          "type": "inf",
+          "named": true
+        },
+        {
+          "type": "infty",
+          "named": true
+        },
+        {
+          "type": "int",
+          "named": true
+        },
+        {
+          "type": "lcm",
+          "named": true
+        },
+        {
+          "type": "lim",
+          "named": true
+        },
+        {
+          "type": "ln",
+          "named": true
+        },
+        {
+          "type": "log",
+          "named": true
+        },
+        {
+          "type": "max",
+          "named": true
+        },
+        {
+          "type": "min",
+          "named": true
+        },
+        {
+          "type": "mod",
+          "named": true
+        },
+        {
+          "type": "nabla",
+          "named": true
+        },
+        {
+          "type": "oiiint",
+          "named": true
+        },
+        {
+          "type": "oiint",
+          "named": true
+        },
+        {
+          "type": "oint",
+          "named": true
+        },
+        {
+          "type": "partial",
+          "named": true
+        },
+        {
+          "type": "prod",
+          "named": true
+        },
+        {
+          "type": "sec",
+          "named": true
+        },
+        {
+          "type": "sech",
+          "named": true
+        },
+        {
+          "type": "sgn",
+          "named": true
+        },
+        {
+          "type": "sin",
+          "named": true
+        },
+        {
+          "type": "sinh",
+          "named": true
+        },
+        {
+          "type": "sum",
+          "named": true
+        },
+        {
+          "type": "tan",
+          "named": true
+        },
+        {
+          "type": "tanh",
+          "named": true
+        },
+        {
+          "type": "varnothing",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "math_operators",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "S_eq",
+          "named": true
+        },
+        {
+          "type": "S_tilde",
+          "named": true
+        },
+        {
+          "type": "Vert",
+          "named": true
+        },
+        {
+          "type": "amp",
+          "named": true
+        },
+        {
+          "type": "approx",
+          "named": true
+        },
+        {
+          "type": "ast",
+          "named": true
+        },
+        {
+          "type": "backslash",
+          "named": true
+        },
+        {
+          "type": "bowtie",
+          "named": true
+        },
+        {
+          "type": "cdot",
+          "named": true
+        },
+        {
+          "type": "chem_Ka",
+          "named": true
+        },
+        {
+          "type": "chem_Ka1",
+          "named": true
+        },
+        {
+          "type": "chem_Ka2",
+          "named": true
+        },
+        {
+          "type": "chem_Ka3",
+          "named": true
+        },
+        {
+          "type": "chem_Kb",
+          "named": true
+        },
+        {
+          "type": "chem_Kh",
+          "named": true
+        },
+        {
+          "type": "chem_Kh1",
+          "named": true
+        },
+        {
+          "type": "chem_Kh2",
+          "named": true
+        },
+        {
+          "type": "chem_Kh3",
+          "named": true
+        },
+        {
+          "type": "chem_Ksp",
+          "named": true
+        },
+        {
+          "type": "chem_Kw",
+          "named": true
+        },
+        {
+          "type": "chem_cyc",
+          "named": true
+        },
+        {
+          "type": "chem_o1",
+          "named": true
+        },
+        {
+          "type": "chem_o2",
+          "named": true
+        },
+        {
+          "type": "chem_o3",
+          "named": true
+        },
+        {
+          "type": "chem_o4",
+          "named": true
+        },
+        {
+          "type": "chem_o5",
+          "named": true
+        },
+        {
+          "type": "chem_o6",
+          "named": true
+        },
+        {
+          "type": "chem_pH",
+          "named": true
+        },
+        {
+          "type": "chem_pOH",
+          "named": true
+        },
+        {
+          "type": "choose",
+          "named": true
+        },
+        {
+          "type": "circ",
+          "named": true
+        },
+        {
+          "type": "coloneqq",
+          "named": true
+        },
+        {
+          "type": "cong",
+          "named": true
+        },
+        {
+          "type": "dblamp",
+          "named": true
+        },
+        {
+          "type": "dblprime",
+          "named": true
+        },
+        {
+          "type": "div",
+          "named": true
+        },
+        {
+          "type": "eqqcolon",
+          "named": true
+        },
+        {
+          "type": "equals",
+          "named": true
+        },
+        {
+          "type": "equiv",
+          "named": true
+        },
+        {
+          "type": "ge",
+          "named": true
+        },
+        {
+          "type": "gg",
+          "named": true
+        },
+        {
+          "type": "gt",
+          "named": true
+        },
+        {
+          "type": "le",
+          "named": true
+        },
+        {
+          "type": "ll",
+          "named": true
+        },
+        {
+          "type": "lt",
+          "named": true
+        },
+        {
+          "type": "ltimes",
+          "named": true
+        },
+        {
+          "type": "mp",
+          "named": true
+        },
+        {
+          "type": "n_Vert",
+          "named": true
+        },
+        {
+          "type": "n_divisable",
+          "named": true
+        },
+        {
+          "type": "n_equiv",
+          "named": true
+        },
+        {
+          "type": "ne",
+          "named": true
+        },
+        {
+          "type": "odot",
+          "named": true
+        },
+        {
+          "type": "oplus",
+          "named": true
+        },
+        {
+          "type": "otimes",
+          "named": true
+        },
+        {
+          "type": "pm",
+          "named": true
+        },
+        {
+          "type": "prec_than",
+          "named": true
+        },
+        {
+          "type": "prec_than_eq",
+          "named": true
+        },
+        {
+          "type": "prime",
+          "named": true
+        },
+        {
+          "type": "rtimes",
+          "named": true
+        },
+        {
+          "type": "setminus",
+          "named": true
+        },
+        {
+          "type": "sim",
+          "named": true
+        },
+        {
+          "type": "slash",
+          "named": true
+        },
+        {
+          "type": "star",
+          "named": true
+        },
+        {
+          "type": "succ_than",
+          "named": true
+        },
+        {
+          "type": "succ_than_eq",
+          "named": true
+        },
+        {
+          "type": "times",
+          "named": true
+        },
+        {
+          "type": "triprime",
+          "named": true
+        },
+        {
+          "type": "vbar",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "matrix_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "matrix_row_expr",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "matrix_row_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "matrix_single_row_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "matrix_row_expr",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "misc_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "Lap",
+          "named": true
+        },
+        {
+          "type": "angle",
+          "named": true
+        },
+        {
+          "type": "because",
+          "named": true
+        },
+        {
+          "type": "cdots",
+          "named": true
+        },
+        {
+          "type": "ddots",
+          "named": true
+        },
+        {
+          "type": "diamond",
+          "named": true
+        },
+        {
+          "type": "ldots",
+          "named": true
+        },
+        {
+          "type": "qquad",
+          "named": true
+        },
+        {
+          "type": "quad",
+          "named": true
+        },
+        {
+          "type": "square",
+          "named": true
+        },
+        {
+          "type": "therefore",
+          "named": true
+        },
+        {
+          "type": "triangle",
+          "named": true
+        },
+        {
+          "type": "vdots",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mp",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "multiline_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "multi_linebreak",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ne",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "not_iff",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "not_in",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "odot",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "oplus",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "otimes",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "overbrace",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "overline",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "partial",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "pm",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "propto",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "right_associative_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "right_associative_operators",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "right_associative_operators",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "minus",
+          "named": true
+        },
+        {
+          "type": "plus",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "right_bracket",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "rangle",
+          "named": true
+        },
+        {
+          "type": "rbrace",
+          "named": true
+        },
+        {
+          "type": "rbracket",
+          "named": true
+        },
+        {
+          "type": "rceil",
+          "named": true
+        },
+        {
+          "type": "rfloor",
+          "named": true
+        },
+        {
+          "type": "rparen",
+          "named": true
+        },
+        {
+          "type": "rtransparent",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "rightarrowtail",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "rtimes",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "separator_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "colon",
+          "named": true
+        },
+        {
+          "type": "comma",
+          "named": true
+        },
+        {
+          "type": "semi",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set_operators",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bigConjunction",
+          "named": true
+        },
+        {
+          "type": "bigDisjunction",
+          "named": true
+        },
+        {
+          "type": "bigIntersect",
+          "named": true
+        },
+        {
+          "type": "bigUnion",
+          "named": true
+        },
+        {
+          "type": "complement",
+          "named": true
+        },
+        {
+          "type": "conjunction",
+          "named": true
+        },
+        {
+          "type": "disjunction",
+          "named": true
+        },
+        {
+          "type": "in",
+          "named": true
+        },
+        {
+          "type": "intersect",
+          "named": true
+        },
+        {
+          "type": "lhd",
+          "named": true
+        },
+        {
+          "type": "n_sub_eq",
+          "named": true
+        },
+        {
+          "type": "n_sup_eq",
+          "named": true
+        },
+        {
+          "type": "normal",
+          "named": true
+        },
+        {
+          "type": "not_in",
+          "named": true
+        },
+        {
+          "type": "propto",
+          "named": true
+        },
+        {
+          "type": "rhd",
+          "named": true
+        },
+        {
+          "type": "rnormal",
+          "named": true
+        },
+        {
+          "type": "sub_eq",
+          "named": true
+        },
+        {
+          "type": "subne",
+          "named": true
+        },
+        {
+          "type": "subset",
+          "named": true
+        },
+        {
+          "type": "sup_eq",
+          "named": true
+        },
+        {
+          "type": "supne",
+          "named": true
+        },
+        {
+          "type": "supset",
+          "named": true
+        },
+        {
+          "type": "union",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sim",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "simple_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "ascii_escape",
+          "named": true
+        },
+        {
+          "type": "binary_expr",
+          "named": true
+        },
+        {
+          "type": "binary_frac",
+          "named": true
+        },
+        {
+          "type": "bracket_expr",
+          "named": true
+        },
+        {
+          "type": "color_expr",
+          "named": true
+        },
+        {
+          "type": "det_expr",
+          "named": true
+        },
+        {
+          "type": "differential_expr",
+          "named": true
+        },
+        {
+          "type": "factorial_expr",
+          "named": true
+        },
+        {
+          "type": "greek_letters",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "literal_string",
+          "named": true
+        },
+        {
+          "type": "logic_symbols",
+          "named": true
+        },
+        {
+          "type": "math_constants",
+          "named": true
+        },
+        {
+          "type": "math_operators",
+          "named": true
+        },
+        {
+          "type": "matrix_expr",
+          "named": true
+        },
+        {
+          "type": "matrix_single_row_expr",
+          "named": true
+        },
+        {
+          "type": "misc_symbols",
+          "named": true
+        },
+        {
+          "type": "number_symbol",
+          "named": true
+        },
+        {
+          "type": "right_associative_operators",
+          "named": true
+        },
+        {
+          "type": "separator_symbols",
+          "named": true
+        },
+        {
+          "type": "set_operators",
+          "named": true
+        },
+        {
+          "type": "unaryFrozen_expr",
+          "named": true
+        },
+        {
+          "type": "unary_expr",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bigEqual_expr",
+          "named": true
+        },
+        {
+          "type": "multiline_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "star",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "subscript",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "right_associative_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "subscript_superscript",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "right_associative_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "superscript",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "right_associative_expr",
+          "named": true
+        },
+        {
+          "type": "simple_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "therefore",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "triangle",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "tt",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "twoheadrightarrow",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "unaryFrozen_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "inner_frozen",
+          "named": true
+        },
+        {
+          "type": "left_bracket",
+          "named": true
+        },
+        {
+          "type": "literal_string",
+          "named": true
+        },
+        {
+          "type": "right_bracket",
+          "named": true
+        },
+        {
+          "type": "unary_frozen_symbols",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "unary_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "unary_symbols",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "unary_frozen_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "chemistry",
+          "named": true
+        },
+        {
+          "type": "hspace",
+          "named": true
+        },
+        {
+          "type": "op",
+          "named": true
+        },
+        {
+          "type": "tex",
+          "named": true
+        },
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "unary_symbols",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "Aec",
+          "named": true
+        },
+        {
+          "type": "Vec",
+          "named": true
+        },
+        {
+          "type": "abs",
+          "named": true
+        },
+        {
+          "type": "arc",
+          "named": true
+        },
+        {
+          "type": "bar",
+          "named": true
+        },
+        {
+          "type": "bb",
+          "named": true
+        },
+        {
+          "type": "bbb",
+          "named": true
+        },
+        {
+          "type": "bm",
+          "named": true
+        },
+        {
+          "type": "cancel",
+          "named": true
+        },
+        {
+          "type": "cc",
+          "named": true
+        },
+        {
+          "type": "ceil",
+          "named": true
+        },
+        {
+          "type": "ddot",
+          "named": true
+        },
+        {
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "floor",
+          "named": true
+        },
+        {
+          "type": "fr",
+          "named": true
+        },
+        {
+          "type": "frak",
+          "named": true
+        },
+        {
+          "type": "hat",
+          "named": true
+        },
+        {
+          "type": "huge",
+          "named": true
+        },
+        {
+          "type": "italic",
+          "named": true
+        },
+        {
+          "type": "large",
+          "named": true
+        },
+        {
+          "type": "limits",
+          "named": true
+        },
+        {
+          "type": "mbox",
+          "named": true
+        },
+        {
+          "type": "norm",
+          "named": true
+        },
+        {
+          "type": "overbrace",
+          "named": true
+        },
+        {
+          "type": "overline",
+          "named": true
+        },
+        {
+          "type": "rm",
+          "named": true
+        },
+        {
+          "type": "scr",
+          "named": true
+        },
+        {
+          "type": "sf",
+          "named": true
+        },
+        {
+          "type": "small",
+          "named": true
+        },
+        {
+          "type": "sqrt",
+          "named": true
+        },
+        {
+          "type": "tilde",
+          "named": true
+        },
+        {
+          "type": "tiny",
+          "named": true
+        },
+        {
+          "type": "tt",
+          "named": true
+        },
+        {
+          "type": "underbrace",
+          "named": true
+        },
+        {
+          "type": "underline",
+          "named": true
+        },
+        {
+          "type": "vec",
+          "named": true
+        },
+        {
+          "type": "widehat",
+          "named": true
+        },
+        {
+          "type": "widetilde",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "underbrace",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "underline",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "uparrow",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "varPhi",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "varphi",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "vbar",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "widehat",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "widetilde",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "!=",
+    "named": false
+  },
+  {
+    "type": "!iff",
+    "named": false
+  },
+  {
+    "type": "!in",
+    "named": false
+  },
+  {
+    "type": "\"",
+    "named": false
+  },
+  {
+    "type": "*",
+    "named": false
+  },
+  {
+    "type": "**",
+    "named": false
+  },
+  {
+    "type": "***",
+    "named": false
+  },
+  {
+    "type": "+-",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-+",
+    "named": false
+  },
+  {
+    "type": "->>",
+    "named": false
+  },
+  {
+    "type": "...",
+    "named": false
+  },
+  {
+    "type": "/_",
+    "named": false
+  },
+  {
+    "type": "/_\\",
+    "named": false
+  },
+  {
+    "type": ":'",
+    "named": false
+  },
+  {
+    "type": ":-",
+    "named": false
+  },
+  {
+    "type": ":.",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": "<-",
+    "named": false
+  },
+  {
+    "type": "<->",
+    "named": false
+  },
+  {
+    "type": "<<",
+    "named": false
+  },
+  {
+    "type": "<=",
+    "named": false
+  },
+  {
+    "type": "<=/=>",
+    "named": false
+  },
+  {
+    "type": "<>",
+    "named": false
+  },
+  {
+    "type": ">",
+    "named": false
+  },
+  {
+    "type": ">->",
+    "named": false
+  },
+  {
+    "type": "><|",
+    "named": false
+  },
+  {
+    "type": ">=",
+    "named": false
+  },
+  {
+    "type": ">>",
+    "named": false
+  },
+  {
+    "type": "@",
+    "named": false
+  },
+  {
+    "type": "Aec",
+    "named": true
+  },
+  {
+    "type": "Alpha",
+    "named": true
+  },
+  {
+    "type": "Arg",
+    "named": true
+  },
+  {
+    "type": "Beta",
+    "named": true
+  },
+  {
+    "type": "CC",
+    "named": true
+  },
+  {
+    "type": "Chi",
+    "named": true
+  },
+  {
+    "type": "Delta",
+    "named": false
+  },
+  {
+    "type": "Epsilon",
+    "named": true
+  },
+  {
+    "type": "Eta",
+    "named": true
+  },
+  {
+    "type": "Gamma",
+    "named": true
+  },
+  {
+    "type": "Hat",
+    "named": false
+  },
+  {
+    "type": "Im",
+    "named": true
+  },
+  {
+    "type": "Iota",
+    "named": true
+  },
+  {
+    "type": "Kappa",
+    "named": true
+  },
+  {
+    "type": "Lambda",
+    "named": true
+  },
+  {
+    "type": "Lap",
+    "named": true
+  },
+  {
+    "type": "Mu",
+    "named": true
+  },
+  {
+    "type": "NN",
+    "named": true
+  },
+  {
+    "type": "Nu",
+    "named": true
+  },
+  {
+    "type": "O/",
+    "named": false
+  },
+  {
+    "type": "Omega",
+    "named": true
+  },
+  {
+    "type": "Omicron",
+    "named": true
+  },
+  {
+    "type": "Phi",
+    "named": true
+  },
+  {
+    "type": "Phv",
+    "named": false
+  },
+  {
+    "type": "Pi",
+    "named": true
+  },
+  {
+    "type": "Psi",
+    "named": true
+  },
+  {
+    "type": "QQ",
+    "named": true
+  },
+  {
+    "type": "RR",
+    "named": true
+  },
+  {
+    "type": "Re",
+    "named": true
+  },
+  {
+    "type": "Rho",
+    "named": true
+  },
+  {
+    "type": "S_eq",
+    "named": true
+  },
+  {
+    "type": "S_tilde",
+    "named": true
+  },
+  {
+    "type": "Sigma",
+    "named": true
+  },
+  {
+    "type": "Sup",
+    "named": true
+  },
+  {
+    "type": "Tau",
+    "named": true
+  },
+  {
+    "type": "Theta",
+    "named": true
+  },
+  {
+    "type": "Tilde",
+    "named": false
+  },
+  {
+    "type": "Upsilon",
+    "named": true
+  },
+  {
+    "type": "Vec",
+    "named": true
+  },
+  {
+    "type": "Xi",
+    "named": true
+  },
+  {
+    "type": "ZZ",
+    "named": true
+  },
+  {
+    "type": "Zeta",
+    "named": true
+  },
+  {
+    "type": "^",
+    "named": false
+  },
+  {
+    "type": "_",
+    "named": false
+  },
+  {
+    "type": "abs",
+    "named": true
+  },
+  {
+    "type": "aleph",
+    "named": true
+  },
+  {
+    "type": "alpha",
+    "named": true
+  },
+  {
+    "type": "amp",
+    "named": true
+  },
+  {
+    "type": "and",
+    "named": true
+  },
+  {
+    "type": "angle",
+    "named": false
+  },
+  {
+    "type": "approx",
+    "named": true
+  },
+  {
+    "type": "arc",
+    "named": true
+  },
+  {
+    "type": "arccos",
+    "named": true
+  },
+  {
+    "type": "arcsin",
+    "named": true
+  },
+  {
+    "type": "arctan",
+    "named": true
+  },
+  {
+    "type": "arg",
+    "named": true
+  },
+  {
+    "type": "ascii_and",
+    "named": true
+  },
+  {
+    "type": "ascii_at",
+    "named": true
+  },
+  {
+    "type": "ascii_caret",
+    "named": true
+  },
+  {
+    "type": "ascii_colon_space",
+    "named": true
+  },
+  {
+    "type": "ascii_comma_space",
+    "named": true
+  },
+  {
+    "type": "ascii_dollar",
+    "named": true
+  },
+  {
+    "type": "ascii_exclaim_space",
+    "named": true
+  },
+  {
+    "type": "ascii_hash",
+    "named": true
+  },
+  {
+    "type": "ascii_percent",
+    "named": true
+  },
+  {
+    "type": "ascii_semi_space",
+    "named": true
+  },
+  {
+    "type": "ascii_space",
+    "named": true
+  },
+  {
+    "type": "ascii_underline",
+    "named": true
+  },
+  {
+    "type": "ast",
+    "named": false
+  },
+  {
+    "type": "atop",
+    "named": true
+  },
+  {
+    "type": "backslash",
+    "named": true
+  },
+  {
+    "type": "bar",
+    "named": true
+  },
+  {
+    "type": "bb",
+    "named": false
+  },
+  {
+    "type": "bbb",
+    "named": true
+  },
+  {
+    "type": "because",
+    "named": false
+  },
+  {
+    "type": "beta",
+    "named": true
+  },
+  {
+    "type": "bf",
+    "named": false
+  },
+  {
+    "type": "bigConjunction",
+    "named": true
+  },
+  {
+    "type": "bigDisjunction",
+    "named": true
+  },
+  {
+    "type": "bigIntersect",
+    "named": true
+  },
+  {
+    "type": "bigUnion",
+    "named": true
+  },
+  {
+    "type": "bm",
+    "named": true
+  },
+  {
+    "type": "bot",
+    "named": true
+  },
+  {
+    "type": "bowtie",
+    "named": false
+  },
+  {
+    "type": "cal",
+    "named": false
+  },
+  {
+    "type": "cancel",
+    "named": true
+  },
+  {
+    "type": "cc",
+    "named": false
+  },
+  {
+    "type": "cdot",
+    "named": false
+  },
+  {
+    "type": "cdots",
+    "named": false
+  },
+  {
+    "type": "ceil",
+    "named": true
+  },
+  {
+    "type": "chem_Ka",
+    "named": true
+  },
+  {
+    "type": "chem_Ka1",
+    "named": true
+  },
+  {
+    "type": "chem_Ka2",
+    "named": true
+  },
+  {
+    "type": "chem_Ka3",
+    "named": true
+  },
+  {
+    "type": "chem_Kb",
+    "named": true
+  },
+  {
+    "type": "chem_Kh",
+    "named": true
+  },
+  {
+    "type": "chem_Kh1",
+    "named": true
+  },
+  {
+    "type": "chem_Kh2",
+    "named": true
+  },
+  {
+    "type": "chem_Kh3",
+    "named": true
+  },
+  {
+    "type": "chem_Ksp",
+    "named": true
+  },
+  {
+    "type": "chem_Kw",
+    "named": true
+  },
+  {
+    "type": "chem_cyc",
+    "named": true
+  },
+  {
+    "type": "chem_o1",
+    "named": true
+  },
+  {
+    "type": "chem_o2",
+    "named": true
+  },
+  {
+    "type": "chem_o3",
+    "named": true
+  },
+  {
+    "type": "chem_o4",
+    "named": true
+  },
+  {
+    "type": "chem_o5",
+    "named": true
+  },
+  {
+    "type": "chem_o6",
+    "named": true
+  },
+  {
+    "type": "chem_pH",
+    "named": true
+  },
+  {
+    "type": "chem_pOH",
+    "named": true
+  },
+  {
+    "type": "chemistry",
+    "named": true
+  },
+  {
+    "type": "chi",
+    "named": true
+  },
+  {
+    "type": "choose",
+    "named": true
+  },
+  {
+    "type": "circ",
+    "named": false
+  },
+  {
+    "type": "circArrLt",
+    "named": true
+  },
+  {
+    "type": "circArrRt",
+    "named": true
+  },
+  {
+    "type": "colon",
+    "named": true
+  },
+  {
+    "type": "coloneqq",
+    "named": true
+  },
+  {
+    "type": "color",
+    "named": false
+  },
+  {
+    "type": "comp",
+    "named": false
+  },
+  {
+    "type": "complement",
+    "named": false
+  },
+  {
+    "type": "cong",
+    "named": true
+  },
+  {
+    "type": "conjunction",
+    "named": true
+  },
+  {
+    "type": "cos",
+    "named": true
+  },
+  {
+    "type": "cosh",
+    "named": true
+  },
+  {
+    "type": "cot",
+    "named": true
+  },
+  {
+    "type": "coth",
+    "named": true
+  },
+  {
+    "type": "csc",
+    "named": true
+  },
+  {
+    "type": "csch",
+    "named": true
+  },
+  {
+    "type": "curvArrLt",
+    "named": true
+  },
+  {
+    "type": "curvArrRt",
+    "named": true
+  },
+  {
+    "type": "darr",
+    "named": false
+  },
+  {
+    "type": "dash_gt",
+    "named": true
+  },
+  {
+    "type": "dblamp",
+    "named": true
+  },
+  {
+    "type": "dblprime",
+    "named": true
+  },
+  {
+    "type": "dd",
+    "named": true
+  },
+  {
+    "type": "ddot",
+    "named": true
+  },
+  {
+    "type": "ddots",
+    "named": true
+  },
+  {
+    "type": "del",
+    "named": false
+  },
+  {
+    "type": "delta",
+    "named": true
+  },
+  {
+    "type": "det",
+    "named": true
+  },
+  {
+    "type": "diamond",
+    "named": false
+  },
+  {
+    "type": "dim",
+    "named": true
+  },
+  {
+    "type": "disjunction",
+    "named": true
+  },
+  {
+    "type": "div",
+    "named": false
+  },
+  {
+    "type": "dot",
+    "named": true
+  },
+  {
+    "type": "double_factorial",
+    "named": true
+  },
+  {
+    "type": "downarrow",
+    "named": false
+  },
+  {
+    "type": "dt",
+    "named": true
+  },
+  {
+    "type": "dx",
+    "named": true
+  },
+  {
+    "type": "dy",
+    "named": true
+  },
+  {
+    "type": "dz",
+    "named": true
+  },
+  {
+    "type": "ell",
+    "named": true
+  },
+  {
+    "type": "else",
+    "named": true
+  },
+  {
+    "type": "emptyset",
+    "named": false
+  },
+  {
+    "type": "epsilon",
+    "named": true
+  },
+  {
+    "type": "eqqcolon",
+    "named": true
+  },
+  {
+    "type": "equals",
+    "named": true
+  },
+  {
+    "type": "equiv",
+    "named": true
+  },
+  {
+    "type": "escape_sequence",
+    "named": true
+  },
+  {
+    "type": "eta",
+    "named": true
+  },
+  {
+    "type": "exists_symbol",
+    "named": true
+  },
+  {
+    "type": "exp",
+    "named": true
+  },
+  {
+    "type": "factorial",
+    "named": true
+  },
+  {
+    "type": "floor",
+    "named": true
+  },
+  {
+    "type": "forall_symbol",
+    "named": true
+  },
+  {
+    "type": "fr",
+    "named": true
+  },
+  {
+    "type": "frac",
+    "named": true
+  },
+  {
+    "type": "frak",
+    "named": true
+  },
+  {
+    "type": "gamma",
+    "named": true
+  },
+  {
+    "type": "gcd",
+    "named": true
+  },
+  {
+    "type": "ge",
+    "named": false
+  },
+  {
+    "type": "gg",
+    "named": false
+  },
+  {
+    "type": "grad",
+    "named": true
+  },
+  {
+    "type": "gt",
+    "named": false
+  },
+  {
+    "type": "harr",
+    "named": false
+  },
+  {
+    "type": "hat",
+    "named": true
+  },
+  {
+    "type": "hbar",
+    "named": true
+  },
+  {
+    "type": "hspace",
+    "named": true
+  },
+  {
+    "type": "huge",
+    "named": true
+  },
+  {
+    "type": "if",
+    "named": true
+  },
+  {
+    "type": "iff",
+    "named": true
+  },
+  {
+    "type": "iiint",
+    "named": true
+  },
+  {
+    "type": "iint",
+    "named": true
+  },
+  {
+    "type": "implies",
+    "named": true
+  },
+  {
+    "type": "in",
+    "named": true
+  },
+  {
+    "type": "inf",
+    "named": true
+  },
+  {
+    "type": "infty",
+    "named": false
+  },
+  {
+    "type": "inner_frozen",
+    "named": true
+  },
+  {
+    "type": "int",
+    "named": true
+  },
+  {
+    "type": "intersect",
+    "named": true
+  },
+  {
+    "type": "iota",
+    "named": true
+  },
+  {
+    "type": "it",
+    "named": false
+  },
+  {
+    "type": "italic",
+    "named": false
+  },
+  {
+    "type": "kappa",
+    "named": true
+  },
+  {
+    "type": "lambda",
+    "named": true
+  },
+  {
+    "type": "langle",
+    "named": true
+  },
+  {
+    "type": "laplace",
+    "named": false
+  },
+  {
+    "type": "large",
+    "named": true
+  },
+  {
+    "type": "larr",
+    "named": false
+  },
+  {
+    "type": "lbrace",
+    "named": true
+  },
+  {
+    "type": "lbracket",
+    "named": true
+  },
+  {
+    "type": "lceil",
+    "named": true
+  },
+  {
+    "type": "lcm",
+    "named": true
+  },
+  {
+    "type": "ldots",
+    "named": true
+  },
+  {
+    "type": "le",
+    "named": false
+  },
+  {
+    "type": "lfloor",
+    "named": true
+  },
+  {
+    "type": "lhd",
+    "named": true
+  },
+  {
+    "type": "lim",
+    "named": true
+  },
+  {
+    "type": "limits",
+    "named": true
+  },
+  {
+    "type": "ll",
+    "named": false
+  },
+  {
+    "type": "ln",
+    "named": true
+  },
+  {
+    "type": "log",
+    "named": true
+  },
+  {
+    "type": "long_equal",
+    "named": true
+  },
+  {
+    "type": "long_left_arrow",
+    "named": true
+  },
+  {
+    "type": "long_left_dbl_arrow",
+    "named": true
+  },
+  {
+    "type": "long_right_dbl_arrow",
+    "named": true
+  },
+  {
+    "type": "lparen",
+    "named": true
+  },
+  {
+    "type": "lt",
+    "named": false
+  },
+  {
+    "type": "ltimes",
+    "named": false
+  },
+  {
+    "type": "ltransparent",
+    "named": true
+  },
+  {
+    "type": "mapsto",
+    "named": false
+  },
+  {
+    "type": "max",
+    "named": true
+  },
+  {
+    "type": "mbox",
+    "named": true
+  },
+  {
+    "type": "min",
+    "named": true
+  },
+  {
+    "type": "minus",
+    "named": true
+  },
+  {
+    "type": "mod",
+    "named": true
+  },
+  {
+    "type": "models",
+    "named": true
+  },
+  {
+    "type": "mono",
+    "named": false
+  },
+  {
+    "type": "mp",
+    "named": false
+  },
+  {
+    "type": "mu",
+    "named": true
+  },
+  {
+    "type": "multi_linebreak",
+    "named": true
+  },
+  {
+    "type": "n_Vert",
+    "named": true
+  },
+  {
+    "type": "n_divisable",
+    "named": true
+  },
+  {
+    "type": "n_equiv",
+    "named": true
+  },
+  {
+    "type": "n_left_right_arrow",
+    "named": true
+  },
+  {
+    "type": "n_sub_eq",
+    "named": true
+  },
+  {
+    "type": "n_sup_eq",
+    "named": true
+  },
+  {
+    "type": "nabla",
+    "named": true
+  },
+  {
+    "type": "ne",
+    "named": false
+  },
+  {
+    "type": "norm",
+    "named": true
+  },
+  {
+    "type": "normal",
+    "named": true
+  },
+  {
+    "type": "not",
+    "named": true
+  },
+  {
+    "type": "not in",
+    "named": false
+  },
+  {
+    "type": "not_dash_gt",
+    "named": true
+  },
+  {
+    "type": "not_implies",
+    "named": true
+  },
+  {
+    "type": "not_lt_dash",
+    "named": true
+  },
+  {
+    "type": "nu",
+    "named": true
+  },
+  {
+    "type": "number_symbol",
+    "named": true
+  },
+  {
+    "type": "o+",
+    "named": false
+  },
+  {
+    "type": "o.",
+    "named": false
+  },
+  {
+    "type": "obrace",
+    "named": false
+  },
+  {
+    "type": "odot",
+    "named": false
+  },
+  {
+    "type": "oiiint",
+    "named": true
+  },
+  {
+    "type": "oiint",
+    "named": true
+  },
+  {
+    "type": "oint",
+    "named": true
+  },
+  {
+    "type": "ol",
+    "named": false
+  },
+  {
+    "type": "omega",
+    "named": true
+  },
+  {
+    "type": "omicron",
+    "named": true
+  },
+  {
+    "type": "oo",
+    "named": false
+  },
+  {
+    "type": "op",
+    "named": true
+  },
+  {
+    "type": "oplus",
+    "named": false
+  },
+  {
+    "type": "or",
+    "named": true
+  },
+  {
+    "type": "otherwise",
+    "named": true
+  },
+  {
+    "type": "otimes",
+    "named": false
+  },
+  {
+    "type": "over",
+    "named": true
+  },
+  {
+    "type": "overbrace",
+    "named": false
+  },
+  {
+    "type": "overline",
+    "named": false
+  },
+  {
+    "type": "ox",
+    "named": false
+  },
+  {
+    "type": "partial",
+    "named": false
+  },
+  {
+    "type": "phi",
+    "named": true
+  },
+  {
+    "type": "phv",
+    "named": false
+  },
+  {
+    "type": "pi",
+    "named": true
+  },
+  {
+    "type": "plus",
+    "named": true
+  },
+  {
+    "type": "pm",
+    "named": false
+  },
+  {
+    "type": "pp",
+    "named": true
+  },
+  {
+    "type": "prec_than",
+    "named": true
+  },
+  {
+    "type": "prec_than_eq",
+    "named": true
+  },
+  {
+    "type": "prime",
+    "named": true
+  },
+  {
+    "type": "prod",
+    "named": true
+  },
+  {
+    "type": "prop",
+    "named": false
+  },
+  {
+    "type": "propto",
+    "named": false
+  },
+  {
+    "type": "psi",
+    "named": true
+  },
+  {
+    "type": "qquad",
+    "named": true
+  },
+  {
+    "type": "quad",
+    "named": true
+  },
+  {
+    "type": "rangle",
+    "named": true
+  },
+  {
+    "type": "rbrace",
+    "named": true
+  },
+  {
+    "type": "rbracket",
+    "named": true
+  },
+  {
+    "type": "rceil",
+    "named": true
+  },
+  {
+    "type": "rfloor",
+    "named": true
+  },
+  {
+    "type": "rhd",
+    "named": true
+  },
+  {
+    "type": "rho",
+    "named": true
+  },
+  {
+    "type": "rightarrowtail",
+    "named": false
+  },
+  {
+    "type": "rm",
+    "named": true
+  },
+  {
+    "type": "rnormal",
+    "named": true
+  },
+  {
+    "type": "root",
+    "named": true
+  },
+  {
+    "type": "rparen",
+    "named": true
+  },
+  {
+    "type": "rtimes",
+    "named": false
+  },
+  {
+    "type": "rtransparent",
+    "named": true
+  },
+  {
+    "type": "scr",
+    "named": true
+  },
+  {
+    "type": "sec",
+    "named": true
+  },
+  {
+    "type": "sech",
+    "named": true
+  },
+  {
+    "type": "semi",
+    "named": true
+  },
+  {
+    "type": "setminus",
+    "named": true
+  },
+  {
+    "type": "sf",
+    "named": true
+  },
+  {
+    "type": "sgn",
+    "named": true
+  },
+  {
+    "type": "sigma",
+    "named": true
+  },
+  {
+    "type": "sim",
+    "named": false
+  },
+  {
+    "type": "sin",
+    "named": true
+  },
+  {
+    "type": "sinh",
+    "named": true
+  },
+  {
+    "type": "slash",
+    "named": true
+  },
+  {
+    "type": "slash_div",
+    "named": true
+  },
+  {
+    "type": "small",
+    "named": true
+  },
+  {
+    "type": "sqrt",
+    "named": true
+  },
+  {
+    "type": "square",
+    "named": true
+  },
+  {
+    "type": "stackrel",
+    "named": true
+  },
+  {
+    "type": "star",
+    "named": false
+  },
+  {
+    "type": "string_fragment",
+    "named": true
+  },
+  {
+    "type": "sub_eq",
+    "named": true
+  },
+  {
+    "type": "subne",
+    "named": true
+  },
+  {
+    "type": "subset",
+    "named": true
+  },
+  {
+    "type": "succ_than",
+    "named": true
+  },
+  {
+    "type": "succ_than_eq",
+    "named": true
+  },
+  {
+    "type": "sum",
+    "named": true
+  },
+  {
+    "type": "sup_eq",
+    "named": true
+  },
+  {
+    "type": "supne",
+    "named": true
+  },
+  {
+    "type": "supset",
+    "named": true
+  },
+  {
+    "type": "tan",
+    "named": true
+  },
+  {
+    "type": "tanh",
+    "named": true
+  },
+  {
+    "type": "tau",
+    "named": true
+  },
+  {
+    "type": "tex",
+    "named": true
+  },
+  {
+    "type": "text",
+    "named": true
+  },
+  {
+    "type": "therefore",
+    "named": false
+  },
+  {
+    "type": "theta",
+    "named": true
+  },
+  {
+    "type": "tilde",
+    "named": true
+  },
+  {
+    "type": "tilde_gt",
+    "named": true
+  },
+  {
+    "type": "times",
+    "named": true
+  },
+  {
+    "type": "tiny",
+    "named": true
+  },
+  {
+    "type": "top",
+    "named": true
+  },
+  {
+    "type": "triangle",
+    "named": false
+  },
+  {
+    "type": "triprime",
+    "named": true
+  },
+  {
+    "type": "tt",
+    "named": false
+  },
+  {
+    "type": "twoheadrightarrow",
+    "named": false
+  },
+  {
+    "type": "uarr",
+    "named": false
+  },
+  {
+    "type": "ubrace",
+    "named": false
+  },
+  {
+    "type": "ul",
+    "named": false
+  },
+  {
+    "type": "underbrace",
+    "named": false
+  },
+  {
+    "type": "underline",
+    "named": false
+  },
+  {
+    "type": "union",
+    "named": true
+  },
+  {
+    "type": "uparrow",
+    "named": false
+  },
+  {
+    "type": "upsilon",
+    "named": true
+  },
+  {
+    "type": "varPhi",
+    "named": false
+  },
+  {
+    "type": "varepsilon",
+    "named": true
+  },
+  {
+    "type": "varnothing",
+    "named": true
+  },
+  {
+    "type": "varphi",
+    "named": false
+  },
+  {
+    "type": "vdash",
+    "named": true
+  },
+  {
+    "type": "vdots",
+    "named": true
+  },
+  {
+    "type": "vec",
+    "named": true
+  },
+  {
+    "type": "widehat",
+    "named": false
+  },
+  {
+    "type": "widetilde",
+    "named": false
+  },
+  {
+    "type": "x_right_arrow",
+    "named": true
+  },
+  {
+    "type": "xi",
+    "named": true
+  },
+  {
+    "type": "zeta",
+    "named": true
+  },
+  {
+    "type": "|",
+    "named": false
+  },
+  {
+    "type": "|->",
+    "named": false
+  },
+  {
+    "type": "|><",
+    "named": false
+  },
+  {
+    "type": "|><|",
+    "named": false
+  },
+  {
+    "type": "||",
+    "named": false
+  },
+  {
+    "type": "~",
+    "named": false
+  }
+]

@@ -9,6 +9,15 @@ From the repository root:
 ./bindings/wasm/build.sh
 ```
 
+In the monorepo this package is `packages/tree-sitter-asciimath`; run the
+command from that directory. From the monorepo root, copy the result into the
+JS wrapper with:
+
+```sh
+cd packages/tree-sitter-asciimath
+WASM_OUT=../../vendor/rust-wasm ./bindings/wasm/build.sh
+```
+
 Requirements:
 
 - the Rust target `wasm32-unknown-unknown`;

@@ -21,6 +21,8 @@ if [[ -z "${LLVM_AR:-}" ]]; then
     LLVM_AR="$(command -v llvm-ar)"
   elif [[ -x "$ROOT/../emsdk/upstream/bin/llvm-ar" ]]; then
     LLVM_AR="$ROOT/../emsdk/upstream/bin/llvm-ar"
+  elif [[ -x "$ROOT/../../../emsdk/upstream/bin/llvm-ar" ]]; then
+    LLVM_AR="$ROOT/../../../emsdk/upstream/bin/llvm-ar"
   fi
 fi
 if [[ -z "${LLVM_AR:-}" || ! -x "$LLVM_AR" ]]; then

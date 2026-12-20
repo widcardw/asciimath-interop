@@ -8,7 +8,7 @@ import {
 } from './model.js';
 
 const DEFAULT_GRAMMAR_WASM = new URL(
-  '../vendor/tree-sitter-asciimath/tree-sitter-asciimath.wasm',
+  '../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm',
   import.meta.url,
 );
 
