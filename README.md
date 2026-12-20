@@ -1,139 +1,145 @@
 # asciimath-interop
 
-Original AsciiMath → MathJSON-aligned semantic expression → LaTeX.
+Original AsciiMath → LaTeX, using the Rust parser and `to_latex.rs` converter
+from [`tree-sitter-asciimath`](../tree-sitter-asciimath) compiled to
+WebAssembly.
 
-This is the initial vertical slice described in
-[`../实施计划-2026-12-20-AsciiMath互转.md`](../实施计划-2026-12-20-AsciiMath互转.md).
-It is private and unpublished. The original `am-parser` and
-`tree-sitter-asciimath` checkouts are not modified by this package.
+This package is private and unpublished (version `0.0.0`). It is the thin JS
+wrapper around the shared Rust/WASM engine; the current plans and discussion
+are recorded in
+[`../实施计划-2026-12-20-AsciiMath互转.md`](../实施计划-2026-12-20-AsciiMath互转.md)
+and
+[`../讨论纪要-2026-12-20-AsciiMath下一步.md`](../讨论纪要-2026-12-20-AsciiMath下一步.md).
 
-## Status
+## What changed from the first slice
 
-The first slice supports a small, deliberately chosen set of original
-AsciiMath syntax:
-
-- numbers and plain identifiers;
-- lower-case Greek letters (with `pi` represented as the MathJSON symbol
-  `"Pi"`);
-- `+`, `-`, `*`, juxtaposition and `=` at the expression level;
-- `a/b` and `frac a b`; `sqrt x`; `root n x`;
-- superscripts, subscripts and combined scripts;
-- parentheses for grouping.
-
-It does **not** yet lower matrices, most named operators/functions, accents,
-text, colors, spacing, multiline input or raw TeX. Those return a structured
-`unsupported-syntax` diagnostic; they are never converted through the old
-Rust/Python converters.
-
-On the copied 163-case upstream conversion corpus the current slice produces
-38 byte-identical legacy LaTeX results, 3 deliberately normalized results and
-exports structured diagnostics for the remaining 122 inputs. Run
-`npm run corpus:status` for the current numbers and `-- --diff` for the
-three differences.
-
-## Grammar, syntax trees and conversion tests
-
-`grammar.js` is the grammar source of truth. This checkout vendors a snapshot
-of it, its generated WASM and the upstream corpus under
-`vendor/tree-sitter-asciimath/`; see `PROVENANCE.md` there. At runtime the
-package loads the compiled WASM with `web-tree-sitter`. The grammar's
-`node-types.json`/CST is an implementation detail and is not re-exported.
-
-The two upstream test sets validate different things:
-
-- `tree-sitter-asciimath/test/corpus` validates **syntax-tree shape**. All 26
-  parse cases (from 20 corpus files) pass against the bundled WASM in
-  `test/grammar.test.ts`.
-- `bindings/test_cases/common_cases.yml` validates **legacy conversion output**.
-  It is copied to `test/fixtures/upstream/` as a regression/triage baseline,
-  not treated as a normative semantic specification. For example its
-  `x/-2` expectation looks like an old malformed result and is not copied as
-  desired behaviour.
-
-The grammar snapshot was taken from
-`tree-sitter-asciimath` commit `d035a190fe677d2553f88d027ff61c0c6921bf55`.
-Changes to `grammar.js` are not part of this first slice; when the grammar is
-extended, regenerate its WASM with the tree-sitter CLI in the upstream grammar
-environment and update the vendored snapshot and provenance.
-
-## Architecture
+The main `toLatex` path is now **the existing Rust converter compiled to
+WASM**, not a TypeScript reimplementation. Parsing and conversion both happen
+inside one self-contained WASM module:
 
 ```text
-AsciiMath source
-    → tree-sitter CST (private; grammar WASM)
-    → MathJSON-aligned semantic expression
-    → LaTeX / MathJSON
+AsciiMath string
+    → Rust `convert_to_latex()` (tree-sitter parser + to_latex.rs)
+    → LaTeX string
 ```
 
-`src/lower.ts` is the semantic lowering layer. `src/emit-latex.ts` serializes
-that same semantic expression; it does not call a second converter.
-`ParseResult` separately exposes `mathJson`, `latex`, and diagnostics. Parse
-failure and unsupported syntax are returned from `parse()` rather than
-thrown; the convenience methods `toLatex()` and `toMathJSON()` throw
-`AsciiMathConversionError` in those cases.
+There is no tree/pointer crossing the JS/WASM boundary. The module does not
+depend on WASI or `web-tree-sitter` at runtime. It covers all 163 current
+upstream `common_cases.yml` cases exactly:
 
-A future rendering-only node/presentation channel is not in this slice. The
-current supported subset has no presentation-only semantics, so MathJSON and
-LaTeX are both produced from one semantic value. Before adding color, fonts,
-alignment or multiline, those details must be kept outside the MathJSON
-semantic payload instead of being encoded as fake mathematical operations.
+```text
+Upstream common cases: 163
+Exact legacy LaTeX matches: 163
+```
 
-## Usage
+The previous TypeScript `CST → semantic → LaTeX` path has been removed as a
+rendering path. The TypeScript lowering remains only as an **optional
+experimental MathJSON export** under a separate entry point. It currently
+covers 41 of the same 163 inputs; unsupported cases return diagnostics and
+never block or replace the Rust LaTeX path. It is also validated independently
+against the 26 upstream grammar-tree cases.
+
+## Install and use
+
+The package is not published. From this checkout:
 
 ```ts
 import { createAsciiMath } from 'asciimath-interop';
 
 const am = await createAsciiMath();
-const result = am.parse('sqrt(x^2 + y^2)');
+const result = am.tryToLatex('\\sum_(n=1)^(+oo) 1/n^2 = pi^2/6');
 
-result.latex;      // "\\sqrt{x^{2} + y^{2}}"
-result.mathJson;   // ["Sqrt", ["Add", ["Power", "x", 2], ["Power", "y", 2]]]
-result.diagnostics // []
+result.latex;       // "\\sum_{n = 1}^{+ \\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}"
+result.diagnostics; // []
 ```
 
-For a browser bundle, pass the URLs of the two WASM files:
+`tryToLatex(source)` is non-throwing and returns `{ source, latex, diagnostics }`.
+`toLatex(source)` returns the string directly and throws
+`AsciiMathConversionError` for invalid input or a conversion failure.
+
+In a browser, pass the WASM URL explicitly. The generated demo does this:
 
 ```ts
 const am = await createAsciiMath({
-  grammarWasm: new URL('./tree-sitter-asciimath.wasm', import.meta.url),
-  runtimeWasm: new URL('./web-tree-sitter.wasm', import.meta.url),
+  rustWasm: new URL('./asciimath_bg.wasm', import.meta.url),
 });
 ```
 
-The initial API is asynchronous because `web-tree-sitter` initializes
-asynchronously. It is hidden behind `createAsciiMath()` so a synchronous
-TypeScript parser can replace the backend later without changing callers.
+In Node the default file URL is loaded with `node:fs/promises`; in browsers
+wasm-bindgen uses `fetch`. Initialization is async; conversion after
+initialization is synchronous.
+
+### Optional MathJSON
+
+MathJSON is a separate, optional output produced by the earlier TypeScript
+lowering. It is not an intermediate representation of the Rust LaTeX
+converter:
+
+```ts
+import { createMathJsonConverter } from 'asciimath-interop/mathjson';
+
+const converter = await createMathJsonConverter();
+converter.toMathJSON('x^2'); // ["Power", "x", 2]
+converter.tryToMathJSON('[[1,2],[3,4]]');
+// { mathJson: null, diagnostics: [{ code: "unsupported-syntax", ... }], ... }
+```
+
+This entry point is the only part needing `web-tree-sitter`, the grammar WASM
+and the vendored grammar corpus. It currently handles the small subset in
+`src/lower.ts`; extending it is independent work. Presentation-only constructs
+such as colors and text do not belong in the MathJSON payload.
 
 ### CLI
 
 ```sh
 npm run cli -- to-latex 'x^2'
 npm run cli -- to-mathjson 'a/b'
-printf 'sqrt x' | npm run cli -- parse
+printf 'sqrt x' | npm run cli -- to-latex
 ```
 
-Or after `npm run build`: `node dist/cli.js to-latex 'x^2'`.
+After `npm run build`, use `node dist/cli.js ...`.
+
+## Project layout and provenance
+
+- `vendor/rust-wasm/` — generated by
+  `tree-sitter-asciimath/bindings/wasm/build.sh` using
+  `wasm-bindgen --target web`; it contains `asciimath.js`,
+  `asciimath.d.ts`, and `asciimath_bg.wasm`. The WASM is ~1.4 MB. See
+  `vendor/rust-wasm/PROVENANCE.md`.
+- `vendor/tree-sitter-asciimath/` — snapshot of the grammar source
+  (`grammar.js`), compiled grammar WASM, symbol config and the 26 upstream
+  grammar corpus cases. The grammar snapshot is from `tree-sitter-asciimath`
+  commit `d035a190fe677d2553f88d027ff61c0c6921bf55`; see its `PROVENANCE.md`.
+- `src/ascii-math.ts`, `src/wasm.ts` — primary Rust WASM wrapper and API.
+- `src/mathjson.ts`, `src/lower.ts` — optional TypeScript semantic lowering.
+- `test/latex.test.ts` — all 163 corpus cases through the Rust WASM.
+- `test/grammar.test.ts` — all 26 upstream syntax-tree cases through the
+  grammar WASM.
+- `test/mathjson.test.ts` — optional semantic output and its narrower support.
+
+The Rust engine lives in one place: `tree-sitter-asciimath/bindings/rust/lib.rs`
+now exposes `convert_to_latex(input: &str)`. The native FFI and the WASM
+export call the same core; the old `to_latex.rs` algorithm is unchanged.
+Regenerate the JS/WASM package with:
+
+```sh
+cd ../tree-sitter-asciimath
+WASM_OUT=../asciimath-interop/vendor/rust-wasm ./bindings/wasm/build.sh
+```
+
+The build requirements and the small wasm32 libc shim are documented in
+`tree-sitter-asciimath/bindings/wasm/README.md`.
 
 ## Development
 
 ```sh
-npm test                 # grammar-tree checks + first-slice conversion tests
-npm run test:grammar     # only the 26 upstream grammar-tree checks
-npm run test:browser     # build and smoke-test the page in headless Chrome
-npm run build            # Node dist + browser demo bundle and WASM copies
+npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
+npm run test:grammar     # only the 26 grammar-tree checks
+npm run test:browser     # build and smoke-test the real browser entry
+npm run build            # clean, compile TS, bundle the demo, copy WASM
 npm run preview          # serve demo at http://127.0.0.1:4173
-npm run corpus:status    # current coverage of the 163-case legacy corpus
+npm run corpus:status    # 163-case Rust/WASM match + optional MathJSON count
 ```
 
-`test:browser` uses `playwright-core`. It uses `CHROME_PATH` if set, otherwise
-a Playwright-cached Chromium or a system Chrome/Chromium. If no browser is
-available it reports that clearly instead of skipping silently.
-
-## Next work
-
-The next lowering categories are functions/calculus operators, relation and
-set symbols, then matrices and presentation-only constructs. Before adding a
-wide set of symbols, replace the initial handwritten dictionary with a
-checked-in generated table from the upstream `symbols-config.json`. MathJSON
-output only covers nodes with a defined semantic mapping; presentation-only
-nodes must not silently disappear from it.
+`test:browser` uses `playwright-core` with `CHROME_PATH`, a cached Chromium or
+a system Chrome. It fails clearly if no browser is available.

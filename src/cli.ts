@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-import { createAsciiMath } from './parser.js';
+import { createAsciiMath } from './ascii-math.js';
 
 const HELP = `Usage:
   asciimath-interop to-latex <formula>
   asciimath-interop to-mathjson <formula>
-  asciimath-interop parse <formula>
 
 With no formula argument, the formula is read from stdin.
-This first slice understands the original AsciiMath grammar subset listed in
-the README. Unsupported syntax exits with code 1 and a diagnostic.
+to-latex uses the Rust converter compiled to WASM. to-mathjson uses the
+separate, optional TypeScript semantic lowering and currently supports less.
+An error exits with code 1 and a diagnostic.
 `;
 
 async function readInput(parts: string[]): Promise<string> {
@@ -24,24 +24,35 @@ if (command === '--help' || command === '-h' || command === 'help') {
   process.exit(0);
 }
 
-if (!['to-latex', 'to-mathjson', 'parse'].includes(command)) {
+if (!['to-latex', 'to-mathjson'].includes(command)) {
   process.stderr.write(`Unknown command: ${command}\n\n${HELP}`);
   process.exit(2);
 }
 
 const input = await readInput(args);
-const am = await createAsciiMath();
-const result = am.parse(input);
-
-if (result.diagnostics.length > 0) {
-  for (const diagnostic of result.diagnostics) {
-    process.stderr.write(
-      `${diagnostic.code} at ${diagnostic.span.start}..${diagnostic.span.end}: ${diagnostic.message}\n`,
-    );
+if (command === 'to-latex') {
+  const am = await createAsciiMath();
+  const result = am.tryToLatex(input);
+  if (result.latex === null) {
+    for (const diagnostic of result.diagnostics) {
+      process.stderr.write(
+        `${diagnostic.code} at ${diagnostic.span.start}..${diagnostic.span.end}: ${diagnostic.message}\n`,
+      );
+    }
+    process.exit(1);
   }
-  process.exit(1);
+  process.stdout.write(`${result.latex}\n`);
+} else {
+  const { createMathJsonConverter } = await import('./mathjson.js');
+  const converter = await createMathJsonConverter();
+  const result = converter.tryToMathJSON(input);
+  if (result.mathJson === null) {
+    for (const diagnostic of result.diagnostics) {
+      process.stderr.write(
+        `${diagnostic.code} at ${diagnostic.span.start}..${diagnostic.span.end}: ${diagnostic.message}\n`,
+      );
+    }
+    process.exit(1);
+  }
+  process.stdout.write(`${JSON.stringify(result.mathJson, null, 2)}\n`);
 }
-
-if (command === 'to-latex') process.stdout.write(`${result.latex}\n`);
-else if (command === 'to-mathjson') process.stdout.write(`${JSON.stringify(result.mathJson, null, 2)}\n`);
-else process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

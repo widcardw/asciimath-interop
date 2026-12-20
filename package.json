@@ -2,13 +2,17 @@
   "name": "asciimath-interop",
   "version": "0.0.0",
   "private": true,
-  "description": "Original AsciiMath parsing and LaTeX/MathJSON conversion",
+  "description": "Original AsciiMath to LaTeX through Rust WASM, with optional MathJSON export",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./mathjson": {
+      "types": "./dist/mathjson.d.ts",
+      "import": "./dist/mathjson.js"
     }
   },
   "bin": {
@@ -16,10 +20,11 @@
   },
   "files": [
     "dist",
+    "vendor/rust-wasm",
     "vendor/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-demo.mjs",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-demo.mjs",
     "test": "tsx --test test/*.test.ts",
     "test:grammar": "tsx --test test/grammar.test.ts",
     "test:browser": "npm run build && node scripts/browser-smoke.mjs",

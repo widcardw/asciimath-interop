@@ -41,15 +41,6 @@ export function greekToMathJson(letter: GreekLetter): string {
   return letter === 'pi' ? 'Pi' : letter;
 }
 
-const SYMBOL_TEX: Readonly<Record<string, string>> = {
-  ...GREEK_TEX,
-  Pi: '\\pi',
-};
-
-export function symbolToLatex(symbol: string): string {
-  return SYMBOL_TEX[symbol] ?? symbol;
-}
-
 export function isGreekLetter(value: string): value is GreekLetter {
   return Object.hasOwn(GREEK_TEX, value);
 }

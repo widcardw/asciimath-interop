@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>asciimath-interop · first slice</title>
+    <title>asciimath-interop · Rust WASM converter</title>
     <style>
       :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
       body { max-width: 880px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
@@ -19,18 +19,16 @@
   </head>
   <body>
     <h1>asciimath-interop</h1>
-    <p>First vertical slice: <strong>AsciiMath → MathJSON-aligned semantic tree → LaTeX</strong>.</p>
+    <p>Original AsciiMath → <strong>Rust parser + to_latex.rs compiled to WebAssembly</strong> → LaTeX.</p>
     <label for="input">Original AsciiMath input</label>
     <textarea id="input">sqrt(x^2 + y^2) / (a + b)</textarea>
     <br /><button id="convert" type="button">Convert</button>
     <span id="status"></span>
     <h2>LaTeX to pass to KaTeX or MathJax</h2>
     <pre id="latex"></pre>
-    <h2>MathJSON (semantic result)</h2>
-    <pre id="mathjson"></pre>
     <h2>Diagnostics</h2>
     <p id="diagnostics"></p>
-    <small>The first slice supports a deliberately small subset. Rendering to HTML is left to KaTeX or MathJax.</small>
+    <small>Rendering to HTML is left to KaTeX or MathJax. The optional, smaller MathJSON export is a separate import.</small>
     <script type="module" src="./assets/demo.js"></script>
   </body>
 </html>

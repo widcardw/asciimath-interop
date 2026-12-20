@@ -58,14 +58,6 @@ try {
     await page.locator('#latex').textContent(),
     '\\frac{\\sqrt{x^{2} + y^{2}}}{a + b}',
   );
-  assert.deepEqual(
-    JSON.parse((await page.locator('#mathjson').textContent()) ?? 'null'),
-    [
-      'Divide',
-      ['Sqrt', ['Add', ['Power', 'x', 2], ['Power', 'y', 2]]],
-      ['Add', 'a', 'b'],
-    ],
-  );
   console.log('Browser smoke test passed:', url);
 } finally {
   await browser?.close();

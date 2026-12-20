@@ -1,10 +1,10 @@
-export { createAsciiMath, AsciiMath, type CreateAsciiMathOptions } from './parser.js';
-export { emitLatex } from './emit-latex.js';
+export { createAsciiMath, AsciiMath, type CreateAsciiMathOptions } from './ascii-math.js';
 export {
   AsciiMathConversionError,
   type Diagnostic,
   type DiagnosticCode,
-  type ParseResult,
+  type LatexResult,
+  type MathJsonResult,
   type SourceSpan,
 } from './model.js';
 export {

@@ -1,11 +1,10 @@
 import { Language, Parser, type Node } from 'web-tree-sitter';
-import { emitLatex } from './emit-latex.js';
 import { LoweringError, lowerSource } from './lower.js';
 import type { MathJsonExpression } from './math-json.js';
 import {
   AsciiMathConversionError,
   type Diagnostic,
-  type ParseResult,
+  type MathJsonResult,
 } from './model.js';
 
 const DEFAULT_GRAMMAR_WASM = new URL(
@@ -13,10 +12,8 @@ const DEFAULT_GRAMMAR_WASM = new URL(
   import.meta.url,
 );
 
-export interface CreateAsciiMathOptions {
-  /** Override for browsers or alternative asset layouts. */
+export interface CreateMathJsonConverterOptions {
   readonly grammarWasm?: string | URL;
-  /** Override for the web-tree-sitter runtime WASM. */
   readonly runtimeWasm?: string | URL;
 }
 
@@ -29,22 +26,22 @@ function firstErrorNode(node: Node): Node | null {
   return null;
 }
 
-function failure(source: string, diagnostic: Diagnostic): ParseResult {
-  return { source, mathJson: null, latex: null, diagnostics: [diagnostic] };
+function failure(source: string, diagnostic: Diagnostic): MathJsonResult {
+  return { source, mathJson: null, diagnostics: [diagnostic] };
 }
 
-export class AsciiMath {
+/**
+ * Optional semantic export. This is deliberately separate from the Rust
+ * LaTeX path and currently supports only the first lowering slice.
+ */
+export class MathJsonConverter {
   readonly #parser: Parser;
 
   constructor(parser: Parser) {
     this.#parser = parser;
   }
 
-  /**
-   * Parse once and return all available results and diagnostics.
-   * This is the non-throwing entry point for rendering tools.
-   */
-  parse(source: string): ParseResult {
+  tryToMathJSON(source: string): MathJsonResult {
     const tree = this.#parser.parse(source);
     if (!tree) {
       return failure(source, {
@@ -67,13 +64,7 @@ export class AsciiMath {
       }
 
       try {
-        const mathJson = lowerSource(tree.rootNode);
-        return {
-          source,
-          mathJson,
-          latex: emitLatex(mathJson),
-          diagnostics: [],
-        };
+        return { source, mathJson: lowerSource(tree.rootNode), diagnostics: [] };
       } catch (error) {
         if (error instanceof LoweringError) {
           return failure(source, {
@@ -90,22 +81,16 @@ export class AsciiMath {
     }
   }
 
-  toLatex(source: string): string {
-    const result = this.parse(source);
-    if (result.latex === null) throw new AsciiMathConversionError(result);
-    return result.latex;
-  }
-
   toMathJSON(source: string): MathJsonExpression {
-    const result = this.parse(source);
+    const result = this.tryToMathJSON(source);
     if (result.mathJson === null) throw new AsciiMathConversionError(result);
     return result.mathJson;
   }
 }
 
-export async function createAsciiMath(
-  options: CreateAsciiMathOptions = {},
-): Promise<AsciiMath> {
+export async function createMathJsonConverter(
+  options: CreateMathJsonConverterOptions = {},
+): Promise<MathJsonConverter> {
   const runtimeWasm = options.runtimeWasm;
   await Parser.init(
     runtimeWasm
@@ -120,5 +105,5 @@ export async function createAsciiMath(
   const language = await Language.load(grammarWasm);
   const parser = new Parser();
   parser.setLanguage(language);
-  return new AsciiMath(parser);
+  return new MathJsonConverter(parser);
 }
