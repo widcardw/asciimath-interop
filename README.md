@@ -6,10 +6,10 @@ compiled to WebAssembly. The package moved from the archived
 [`tree-sitter-asciimath`](https://github.com/widcardw/tree-sitter-asciimath)
 repository; its Git history is preserved under `packages/`.
 
-This package is private and unpublished (version `0.0.0`). It is the thin JS
-wrapper around the shared Rust/WASM engine. The repository is a small
-monorepo: the root is the JS wrapper, and `packages/tree-sitter-asciimath`
-contains the grammar, Rust converter and native bindings.
+This is the npm package `asciimath-interop`, a thin JS wrapper around the
+shared Rust/WASM engine. The repository is a small monorepo: the root is the
+JS wrapper, and `packages/tree-sitter-asciimath` contains the grammar, Rust
+converter and native bindings.
 
 ## What changed from the first slice
 
@@ -41,7 +41,13 @@ against the 29 upstream grammar-tree cases.
 
 ## Install and use
 
-The package is not published. From this checkout:
+Install it from npm:
+
+```sh
+npm install asciimath-interop
+```
+
+Then use the API:
 
 ```ts
 import { createAsciiMath } from 'asciimath-interop';

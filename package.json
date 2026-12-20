@@ -1,17 +1,24 @@
 {
   "name": "asciimath-interop",
   "version": "0.1.0",
-  "private": true,
   "description": "Original AsciiMath to LaTeX through Rust WASM, with optional MathJSON export",
   "keywords": [
     "asciimath",
     "latex",
     "mathjson"
   ],
+  "homepage": "https://github.com/widcardw/asciimath-interop#readme",
+  "bugs": {
+    "url": "https://github.com/widcardw/asciimath-interop/issues"
+  },
   "license": "MIT",
-  "author": "",
+  "author": "widcardw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/widcardw/asciimath-interop.git"
+  },
   "bin": {
-    "asciimath-interop": "./dist/cli.js"
+    "asciimath-interop": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -45,6 +52,7 @@
     "cli": "tsx src/cli.ts",
     "corpus:status": "tsx scripts/corpus-status.ts",
     "preview": "node scripts/serve-demo.mjs",
+    "prepack": "npm run check && npm run build",
     "check": "npm run lint && npm run format:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p playground/tsconfig.json && npm test"
   },
   "dependencies": {
