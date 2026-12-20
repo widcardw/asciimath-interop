@@ -2,10 +2,7 @@ import { For, createMemo, createSignal } from 'solid-js';
 import type { AsciiMath } from '../../src/index.js';
 import { buildCheatSheetGroups } from './cheat-data';
 
-export default function CheatSheet(props: {
-  am: AsciiMath;
-  onPick: (code: string) => void;
-}) {
+export default function CheatSheet(props: { am: AsciiMath; onPick: (code: string) => void }) {
   const [query, setQuery] = createSignal('');
   const [activeGroup, setActiveGroup] = createSignal('basics');
   const groups = createMemo(() => buildCheatSheetGroups(props.am));

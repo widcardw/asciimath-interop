@@ -1,11 +1,7 @@
 import { Language, Parser, type Node } from 'web-tree-sitter';
 import { LoweringError, lowerSource } from './lower.js';
 import type { MathJsonExpression } from './math-json.js';
-import {
-  AsciiMathConversionError,
-  type Diagnostic,
-  type MathJsonResult,
-} from './model.js';
+import { AsciiMathConversionError, type Diagnostic, type MathJsonResult } from './model.js';
 
 const DEFAULT_GRAMMAR_WASM = new URL(
   '../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm',

@@ -11,9 +11,7 @@ export class LoweringError extends Error {
     super(message);
     this.name = 'LoweringError';
     this.code = code;
-    this.span = 'startIndex' in node
-      ? { start: node.startIndex, end: node.endIndex }
-      : node;
+    this.span = 'startIndex' in node ? { start: node.startIndex, end: node.endIndex } : node;
   }
 }
 
@@ -205,9 +203,7 @@ type Token = OperatorToken | ValueToken;
 function lowerSequence(nodes: readonly Node[]): MathJsonExpression {
   const tokens: Token[] = nodes.map((node) => {
     const operator = asOperator(node);
-    return operator
-      ? { kind: 'operator', operator }
-      : { kind: 'value', value: lowerSimple(node) };
+    return operator ? { kind: 'operator', operator } : { kind: 'value', value: lowerSimple(node) };
   });
   if (tokens.length === 0) {
     throw new LoweringError('missing-expression', 'Empty expression', { start: 0, end: 0 });
@@ -228,7 +224,11 @@ function lowerSequence(nodes: readonly Node[]): MathJsonExpression {
   const parseAtom = (): MathJsonExpression => {
     const token = take();
     if (token.kind !== 'value') {
-      throw new LoweringError('missing-expression', `Unexpected operator ${token.operator}`, nodes[0]);
+      throw new LoweringError(
+        'missing-expression',
+        `Unexpected operator ${token.operator}`,
+        nodes[0],
+      );
     }
     return token.value;
   };
@@ -285,7 +285,11 @@ function lowerSequence(nodes: readonly Node[]): MathJsonExpression {
 
   const result = parseRelation();
   if (cursor !== tokens.length) {
-    throw new LoweringError('unsupported-syntax', 'Could not group the expression tokens', nodes[0]);
+    throw new LoweringError(
+      'unsupported-syntax',
+      'Could not group the expression tokens',
+      nodes[0],
+    );
   }
   return flattenAddition(result);
 }

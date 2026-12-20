@@ -79,14 +79,15 @@ try {
     undefined,
     { timeout: 15_000 },
   );
-  assert.deepEqual(
-    JSON.parse((await page.locator('#mathjson-output').textContent()) ?? 'null'),
-    ['Power', 'x', 2],
-  );
+  assert.deepEqual(JSON.parse((await page.locator('#mathjson-output').textContent()) ?? 'null'), [
+    'Power',
+    'x',
+    2,
+  ]);
 
   await page.locator('#asciimath-input').fill('x^');
-  await page.waitForFunction(
-    () => document.querySelector('.status')?.textContent?.includes('转换失败'),
+  await page.waitForFunction(() =>
+    document.querySelector('.status')?.textContent?.includes('转换失败'),
   );
   assert.ok(await page.locator('.diagnostics').isVisible());
 

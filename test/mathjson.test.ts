@@ -4,14 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { load } from 'js-yaml';
-import {
-  AsciiMathConversionError,
-  createAsciiMath,
-} from '../src/index.js';
-import {
-  createMathJsonConverter,
-  type MathJsonConverter,
-} from '../src/mathjson.js';
+import { AsciiMathConversionError, createAsciiMath } from '../src/index.js';
+import { createMathJsonConverter, type MathJsonConverter } from '../src/mathjson.js';
 import type { MathJsonExpression } from '../src/math-json.js';
 
 interface CorpusCase {

@@ -1,9 +1,5 @@
 import { convertWithRust, initializeRustWasm } from './wasm.js';
-import {
-  AsciiMathConversionError,
-  type Diagnostic,
-  type LatexResult,
-} from './model.js';
+import { AsciiMathConversionError, type Diagnostic, type LatexResult } from './model.js';
 
 export interface CreateAsciiMathOptions {
   /** Override the location of the Rust WASM module. */
@@ -37,9 +33,7 @@ export class AsciiMath {
   }
 }
 
-export async function createAsciiMath(
-  options: CreateAsciiMathOptions = {},
-): Promise<AsciiMath> {
+export async function createAsciiMath(options: CreateAsciiMathOptions = {}): Promise<AsciiMath> {
   await initializeRustWasm(options.rustWasm);
   return new AsciiMath();
 }

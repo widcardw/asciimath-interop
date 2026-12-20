@@ -59,14 +59,17 @@ function readCorpus(text: string, file: string): CorpusCase[] {
 
 const cases = readdirSync(corpusDir)
   .filter((name) => name.endsWith('.txt'))
-  .sort()
+  .toSorted()
   .flatMap((file) => readCorpus(readFileSync(path.join(corpusDir, file), 'utf8'), file));
 
 let grammar: Parser;
 test.before(async () => {
   await Parser.init();
   const language = await Language.load(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm'),
+    path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm',
+    ),
   );
   grammar = new Parser();
   grammar.setLanguage(language);

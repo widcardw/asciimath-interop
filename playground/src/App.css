@@ -20,12 +20,12 @@
   --code-bg: #101a2d;
   --code-ink: #dbe7fa;
   --shadow: 0 22px 60px rgba(26, 55, 110, 0.08);
-  --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
-  --sans: "Inter", "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --mono: 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+  --sans: 'Inter', 'Avenir Next', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --serif: 'Iowan Old Style', 'Charter', 'Palatino Linotype', Georgia, serif;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #090e18;
   --glow-one: rgba(71, 124, 255, 0.16);
@@ -66,8 +66,7 @@ body {
   color: var(--ink);
   background:
     radial-gradient(circle at 9% -8%, var(--glow-one), transparent 38%),
-    radial-gradient(circle at 92% 2%, var(--glow-two), transparent 32%),
-    var(--bg);
+    radial-gradient(circle at 92% 2%, var(--glow-two), transparent 32%), var(--bg);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.5;
@@ -193,7 +192,10 @@ button {
   background: var(--panel);
   cursor: pointer;
   text-decoration: none;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .icon-link:hover,
@@ -216,7 +218,9 @@ button {
   font-size: 0.77rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
 }
 
 .nav-link:hover {
@@ -367,7 +371,10 @@ button {
   cursor: pointer;
   font-size: 0.76rem;
   line-height: 1.45;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .example-button:hover {
@@ -415,8 +422,7 @@ button {
   padding: 24px;
   overflow: auto;
   background:
-    radial-gradient(circle at 50% 46%, var(--accent-soft), transparent 69%),
-    var(--panel-soft);
+    radial-gradient(circle at 50% 46%, var(--accent-soft), transparent 69%), var(--panel-soft);
 }
 
 .preview-expression {
@@ -500,7 +506,9 @@ button {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 650;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
 }
 
 .tab:hover {
@@ -532,7 +540,9 @@ button {
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 600;
-  transition: color 140ms ease, border-color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
 }
 
 .copy-button:hover {
@@ -669,7 +679,9 @@ button {
   color: var(--ink);
   background: var(--panel-soft);
   font-size: 0.8rem;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .cheat-search input::placeholder {
@@ -700,7 +712,10 @@ button {
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 600;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .cheat-category span {
@@ -790,7 +805,10 @@ button {
   background: var(--panel-soft);
   cursor: pointer;
   text-align: left;
-  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
 }
 
 .cheat-item:hover {

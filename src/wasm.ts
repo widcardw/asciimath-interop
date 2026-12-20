@@ -10,16 +10,13 @@ export async function initializeRustWasm(wasmUrl?: string | URL): Promise<void> 
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
-    const target = wasmUrl ?? new URL(
-      '../vendor/rust-wasm/asciimath_bg.wasm',
-      import.meta.url,
-    );
+    const target = wasmUrl ?? new URL('../vendor/rust-wasm/asciimath_bg.wasm', import.meta.url);
     const href = target instanceof URL ? target.href : target;
     let moduleOrPath: string | URL | Uint8Array = target;
     if (href.startsWith('file:')) {
       // Kept dynamic so a browser bundle never includes Node-only code.
       const nodeFs = 'node:fs/promises';
-      const { readFile } = await import(/* @vite-ignore */ nodeFs) as {
+      const { readFile } = (await import(/* @vite-ignore */ nodeFs)) as {
         readFile(path: string | URL): Promise<Uint8Array>;
       };
       moduleOrPath = await readFile(target instanceof URL ? target : new URL(target));

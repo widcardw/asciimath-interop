@@ -3,6 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "description": "Original AsciiMath to LaTeX through Rust WASM, with optional MathJSON export",
+  "keywords": [
+    "asciimath",
+    "latex",
+    "mathjson"
+  ],
+  "license": "MIT",
+  "author": "",
+  "bin": {
+    "asciimath-interop": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "vendor/rust-wasm",
+    "packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
+  ],
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,19 +30,14 @@
       "import": "./dist/mathjson.js"
     }
   },
-  "bin": {
-    "asciimath-interop": "./dist/cli.js"
-  },
-  "files": [
-    "dist",
-    "vendor/rust-wasm",
-    "packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
-  ],
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.json && npm run build:playground",
     "build:playground": "vite build --config playground/vite.config.ts",
     "build:wasm": "node scripts/build-wasm.mjs",
     "dev:playground": "vite --config playground/vite.config.ts",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint src test scripts playground/src playground/vite.config.ts",
     "test": "tsx --test test/*.test.ts",
     "test:rust": "cargo test --manifest-path packages/tree-sitter-asciimath/Cargo.toml --lib",
     "test:grammar": "tsx --test test/grammar.test.ts",
@@ -35,15 +45,8 @@
     "cli": "tsx src/cli.ts",
     "corpus:status": "tsx scripts/corpus-status.ts",
     "preview": "node scripts/serve-demo.mjs",
-    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p playground/tsconfig.json && npm test"
+    "check": "npm run lint && npm run format:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p playground/tsconfig.json && npm test"
   },
-  "keywords": [
-    "asciimath",
-    "latex",
-    "mathjson"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "web-tree-sitter": "^0.27.3"
   },
@@ -55,6 +58,8 @@
     "@types/node": "^24.10.1",
     "js-yaml": "^5.6.1",
     "katex": "^0.19.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "playwright-core": "^1.66.1",
     "solid-js": "^2.0.6",
     "tsx": "^4.20.6",

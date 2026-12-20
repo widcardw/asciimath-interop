@@ -4,11 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { load } from 'js-yaml';
-import {
-  AsciiMathConversionError,
-  createAsciiMath,
-  type AsciiMath,
-} from '../src/index.js';
+import { AsciiMathConversionError, createAsciiMath, type AsciiMath } from '../src/index.js';
 
 interface CorpusCase {
   readonly input: string;
@@ -59,9 +55,14 @@ test('keeps Rust conversion failures structured in tryToLatex()', () => {
   assert.equal(result.latex, null);
   assert.equal(result.diagnostics[0]?.code, 'conversion-error');
   assert.match(result.diagnostics[0]?.message ?? '', /Unknown token/);
-  assert.throws(() => am.toLatex('x^'), (error: unknown) => {
-    return error instanceof AsciiMathConversionError
-      && error.result.latex === null
-      && error.result.diagnostics.length === 1;
-  });
+  assert.throws(
+    () => am.toLatex('x^'),
+    (error: unknown) => {
+      return (
+        error instanceof AsciiMathConversionError &&
+        error.result.latex === null &&
+        error.result.diagnostics.length === 1
+      );
+    },
+  );
 });

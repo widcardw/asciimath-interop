@@ -7,8 +7,6 @@ export type MathJsonExpression =
 
 export type MathJsonCall = [string, ...MathJsonExpression[]];
 
-export function isMathJsonCall(
-  value: MathJsonExpression,
-): value is MathJsonCall {
+export function isMathJsonCall(value: MathJsonExpression): value is MathJsonCall {
   return Array.isArray(value);
 }

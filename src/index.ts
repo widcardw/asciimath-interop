@@ -7,8 +7,4 @@ export {
   type MathJsonResult,
   type SourceSpan,
 } from './model.js';
-export {
-  isMathJsonCall,
-  type MathJsonCall,
-  type MathJsonExpression,
-} from './math-json.js';
+export { isMathJsonCall, type MathJsonCall, type MathJsonExpression } from './math-json.js';

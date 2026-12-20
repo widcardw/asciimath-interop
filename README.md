@@ -283,10 +283,24 @@ and the Rust converter WASM are different artifacts: the former is used by
 `web-tree-sitter` for optional MathJSON/grammar checks, the latter contains
 both parsing and LaTeX conversion for the main API.
 
+### Lint and format
+
+`oxlint` and `oxfmt` cover the maintained JavaScript/TypeScript/CSS/HTML code
+only. Generated parser files, `identifiers/`, vendored files, lockfiles,
+Markdown and WASM assets are ignored so a rebuild or dependency refresh does
+not create formatting churn. The configuration lives in `.oxlintrc.json` and
+`.oxfmtrc.json`.
+
+```sh
+npm run lint             # oxlint: correctness + suspicious categories
+npm run format:check     # fail if a maintained source file needs formatting
+npm run format           # oxfmt --write .
+```
+
 ### Checks and outputs
 
 ```sh
-npm run check            # tsc --noEmit + node:test (45 tests)
+npm run check            # oxlint + oxfmt check + TypeScript checks + node:test (45 tests)
 npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
 npm run test:grammar     # only the 29 grammar-tree checks
 npm run test:browser     # builds and smoke-tests the Solid playground in headless Chrome

@@ -1,11 +1,4 @@
-import {
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-} from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, onCleanup } from 'solid-js';
 import katex from 'katex';
 import type { AsciiMath } from '../../src/index.js';
 import type { MathJsonConverter } from '../../src/mathjson.js';
@@ -79,7 +72,7 @@ export default function App(props: { am: AsciiMath }) {
   });
 
   const copyValue = createMemo(() => {
-    return tab() === 'latex' ? result().latex : (jsonText() || null);
+    return tab() === 'latex' ? result().latex : jsonText() || null;
   });
 
   createEffect(
@@ -181,15 +174,22 @@ export default function App(props: { am: AsciiMath }) {
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="AsciiMath Playground 首页">
-          <span class="brand-mark" aria-hidden="true">∑</span>
+          <span class="brand-mark" aria-hidden="true">
+            ∑
+          </span>
           <span class="brand-copy">
             <span class="eyebrow">ASCIIMATH INTEROP</span>
             <span class="brand-name">AsciiMath Playground</span>
           </span>
         </a>
         <div class="topbar-actions">
-          <span class="tech-badge"><span class="badge-dot" />Rust + WASM</span>
-          <a class="nav-link" href="#cheatsheet">速查表</a>
+          <span class="tech-badge">
+            <span class="badge-dot" />
+            Rust + WASM
+          </span>
+          <a class="nav-link" href="#cheatsheet">
+            速查表
+          </a>
           <a
             class="icon-link"
             href="https://github.com/widcardw/asciimath-interop"
@@ -212,10 +212,7 @@ export default function App(props: { am: AsciiMath }) {
             aria-label={theme() === 'dark' ? '切换到亮色主题' : '切换到暗色主题'}
             title={theme() === 'dark' ? '亮色主题' : '暗色主题'}
           >
-            <Show
-              when={theme() === 'dark'}
-              fallback={<span aria-hidden="true">☾</span>}
-            >
+            <Show when={theme() === 'dark'} fallback={<span aria-hidden="true">☾</span>}>
               <span aria-hidden="true">☀</span>
             </Show>
           </button>
@@ -284,14 +281,14 @@ export default function App(props: { am: AsciiMath }) {
             </div>
             <div class="preview-stage" aria-live="polite">
               {preview().error !== null ? (
-                <div class="preview-placeholder preview-error">
-                  {preview().error}
-                </div>
+                <div class="preview-placeholder preview-error">{preview().error}</div>
               ) : preview().html !== '' ? (
                 <div class="preview-expression" innerHTML={preview().html} />
               ) : (
                 <div class="preview-placeholder">
-                  {result().diagnostics.length > 0 ? '暂时无法转换这段输入。' : '输入公式后在此预览。'}
+                  {result().diagnostics.length > 0
+                    ? '暂时无法转换这段输入。'
+                    : '输入公式后在此预览。'}
                 </div>
               )}
             </div>
@@ -338,11 +335,7 @@ export default function App(props: { am: AsciiMath }) {
               </button>
             </div>
             <Show when={copyValue() !== null}>
-              <button
-                class="copy-button"
-                type="button"
-                onClick={() => void copyOutput(tab())}
-              >
+              <button class="copy-button" type="button" onClick={() => void copyOutput(tab())}>
                 {copied() === tab() ? '已复制 ✓' : '复制'}
               </button>
             </Show>
@@ -350,18 +343,24 @@ export default function App(props: { am: AsciiMath }) {
 
           <div id="output" role="tabpanel" aria-labelledby={`tab-${tab()}`}>
             {tab() === 'latex' ? (
-              <pre class="code-block"><code id="latex-output">{result().latex ?? '—'}</code></pre>
+              <pre class="code-block">
+                <code id="latex-output">{result().latex ?? '—'}</code>
+              </pre>
             ) : mathJsonLoading() ? (
               <p class="output-message">正在加载可选的 MathJSON 转换器…</p>
             ) : mathJsonError() !== '' ? (
               <div class="output-message">
                 <p>MathJSON 转换器加载失败：{mathJsonError()}</p>
-                <button class="text-button" type="button" onClick={() => void loadMathJson()}>重试</button>
+                <button class="text-button" type="button" onClick={() => void loadMathJson()}>
+                  重试
+                </button>
               </div>
             ) : !mathJsonConverter() ? (
               <p class="output-message">点击 MathJSON 标签加载可选的语义转换器。</p>
             ) : mathJsonResult()?.mathJson != null ? (
-              <pre class="code-block"><code id="mathjson-output">{jsonText()}</code></pre>
+              <pre class="code-block">
+                <code id="mathjson-output">{jsonText()}</code>
+              </pre>
             ) : (
               <div class="output-message">
                 <p>这个输入暂时超出了可选的 MathJSON lowering 范围。</p>
@@ -369,7 +368,9 @@ export default function App(props: { am: AsciiMath }) {
               </div>
             )}
             <Show when={copyError() !== ''}>
-              <p class="copy-error" role="alert">{copyError()}</p>
+              <p class="copy-error" role="alert">
+                {copyError()}
+              </p>
             </Show>
           </div>
         </section>
@@ -377,10 +378,16 @@ export default function App(props: { am: AsciiMath }) {
         <CheatSheet am={props.am} onPick={pickFromCheatSheet} />
 
         <footer class="footer">
-          <span>Rust 解析器 + <code>to_latex.rs</code> → WebAssembly</span>
-          <span class="footer-divider" aria-hidden="true">·</span>
+          <span>
+            Rust 解析器 + <code>to_latex.rs</code> → WebAssembly
+          </span>
+          <span class="footer-divider" aria-hidden="true">
+            ·
+          </span>
           <span>HTML 排版由 KaTeX 完成</span>
-          <span class="footer-divider" aria-hidden="true">·</span>
+          <span class="footer-divider" aria-hidden="true">
+            ·
+          </span>
           <a href="https://github.com/widcardw/asciimath-interop" target="_blank" rel="noreferrer">
             GitHub
           </a>
