@@ -45,7 +45,7 @@ const CURATED_GROUPS: readonly CuratedGroup[] = [
       { code: 'lim_(x->0) sin(x)/x', label: '极限' },
       { code: 'int_0^1 x^2 dx', label: '定积分' },
       { code: '[[a,b],[c,d]]', label: '矩阵' },
-      { code: '(a,b]={x in RR: a<x<=b}', label: '区间与集合' },
+      { code: '(a,b]', label: '区间与集合' },
       { code: "f''(x)", label: '导数' },
       { code: 'vec(v)', label: '向量' },
       { code: '"hello world"', label: '文本' },
@@ -118,6 +118,7 @@ function renderItem(am: AsciiMath, code: string, label?: string): CheatSheetItem
   if (latex === null) return null;
   try {
     const html = katex.renderToString(latex, {
+      displayMode: true,
       throwOnError: true,
       strict: 'ignore',
     });

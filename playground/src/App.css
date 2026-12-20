@@ -785,10 +785,9 @@ button {
   align-items: center;
   justify-content: center;
   padding: 2px 0;
-  overflow: auto;
+  overflow-y: hidden;
   color: var(--ink);
   white-space: nowrap;
-  scrollbar-width: thin;
 }
 
 .cheat-preview .katex {
