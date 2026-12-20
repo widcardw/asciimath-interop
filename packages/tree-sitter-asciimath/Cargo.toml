@@ -1,0 +1,52 @@
+[package]
+name = "tree-sitter-asciimath"
+description = "AsciiMath grammar for tree-sitter with Rust LaTeX conversion"
+version = "0.1.0"
+authors = ["widcardw <widcardw@foxmail.com>"]
+license = "MIT"
+readme = "README.md"
+keywords = ["incremental", "parsing", "tree-sitter", "asciimath"]
+categories = ["parser-implementations", "parsing", "text-editors"]
+repository = "https://github.com/widcardw/tree-sitter-asciimath"
+edition = "2021"
+autoexamples = false
+
+build = "bindings/rust/build.rs"
+include = [
+  "bindings/rust/*",
+  "bindings/wasm/build.sh",
+  "bindings/wasm/README.md",
+  "bindings/wasm/shims.c",
+  "bindings/test_cases/common_cases.yml",
+  "grammar.js",
+  "queries/*",
+  "src/grammar.json",
+  "src/node-types.json",
+  "src/parser.c",
+  "src/tree_sitter/*",
+  "tree-sitter.json",
+  "/LICENSE",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_derive = "1.0.228"
+serde_json = "1.0.145"
+serde_yaml = "0.9.34"
+tree-sitter = "0.25.10"
+tree-sitter-language = "0.1"
+wasm-bindgen = { version = "0.2.130", optional = true }
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.25.10"

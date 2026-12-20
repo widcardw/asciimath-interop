@@ -1,0 +1,36 @@
+==================
+Vectors
+==================
+
+[[a],[b],[c]]
+
+---
+
+(source_file
+  (simple_expression
+    (matrix_expr
+      (left_bracket
+        (lbracket))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (identifier))
+        (right_bracket
+          (rbracket)))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (identifier))
+        (right_bracket
+          (rbracket)))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (identifier))
+        (right_bracket
+          (rbracket)))
+      (right_bracket
+        (rbracket)))))

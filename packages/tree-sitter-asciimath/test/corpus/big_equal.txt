@@ -1,0 +1,34 @@
+==================
+Big Equal Expressions
+==================
+
+==_a^b
+-->_c^d
+-->
+==^1
+
+---
+
+(source_file
+  (bigEqual_expr
+    (big_equal_symbols
+      (long_equal))
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier)))
+  (bigEqual_expr
+    (big_equal_symbols
+      (x_right_arrow))
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier)))
+  (bigEqual_expr
+    (big_equal_symbols
+      (x_right_arrow)))
+  (bigEqual_expr
+    (big_equal_symbols
+      (long_equal))
+    (simple_expression
+      (number_symbol))))

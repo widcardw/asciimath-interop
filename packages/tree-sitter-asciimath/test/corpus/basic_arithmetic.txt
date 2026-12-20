@@ -1,0 +1,16 @@
+==================
+Basic arithmetic expressions
+==================
+
+a + b
+
+---
+
+(source_file
+  (simple_expression
+    (identifier))
+  (simple_expression
+    (right_associative_operators
+      (plus)))
+  (simple_expression
+    (identifier)))

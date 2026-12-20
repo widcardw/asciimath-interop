@@ -1,0 +1,153 @@
+==================
+Basic matrix
+==================
+
+[[1,2],[3,4]]
+(1,2,3,4)
+(x,y)
+
+---
+
+(source_file
+  (simple_expression
+    (matrix_expr
+      (left_bracket
+        (lbracket))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (number_symbol))
+        (simple_expression
+          (number_symbol))
+        (right_bracket
+          (rbracket)))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (number_symbol))
+        (simple_expression
+          (number_symbol))
+        (right_bracket
+          (rbracket)))
+      (right_bracket
+        (rbracket))))
+  (simple_expression
+    (bracket_expr
+      (left_bracket
+        (lparen))
+      (simple_expression
+        (number_symbol))
+      (simple_expression
+        (separator_symbols
+          (comma)))
+      (simple_expression
+        (number_symbol))
+      (simple_expression
+        (separator_symbols
+          (comma)))
+      (simple_expression
+        (number_symbol))
+      (simple_expression
+        (separator_symbols
+          (comma)))
+      (simple_expression
+        (number_symbol))
+      (right_bracket
+        (rparen))))
+  (simple_expression
+    (bracket_expr
+      (left_bracket
+        (lparen))
+      (simple_expression
+        (identifier))
+      (simple_expression
+        (separator_symbols
+          (comma)))
+      (simple_expression
+        (identifier))
+      (right_bracket
+        (rparen)))))
+
+==================
+Cases expression
+==================
+
+|x| = { (x, if x > 0), (-x, otherwise) :}
+
+---
+
+(source_file
+  (simple_expression
+    (math_operators
+      (vbar)))
+  (simple_expression
+    (identifier))
+  (simple_expression
+    (math_operators
+      (vbar)))
+  (simple_expression
+    (math_operators
+      (equals)))
+  (simple_expression
+    (matrix_expr
+      (left_bracket
+        (lbrace))
+      (matrix_row_expr
+        (left_bracket
+          (lparen))
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (logic_symbols
+            (if)))
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (math_operators
+            (gt)))
+        (simple_expression
+          (number_symbol))
+        (right_bracket
+          (rparen)))
+      (matrix_row_expr
+        (left_bracket
+          (lparen))
+        (simple_expression
+          (right_associative_operators
+            (minus)))
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (logic_symbols
+            (otherwise)))
+        (right_bracket
+          (rparen)))
+      (right_bracket
+        (rtransparent)))))
+
+==================
+Single row matrix
+==================
+
+[[1,2],]
+
+---
+
+(source_file
+  (simple_expression
+    (matrix_single_row_expr
+      (left_bracket
+        (lbracket))
+      (matrix_row_expr
+        (left_bracket
+          (lbracket))
+        (simple_expression
+          (number_symbol))
+        (simple_expression
+          (number_symbol))
+        (right_bracket
+          (rbracket)))
+      (right_bracket
+        (rbracket)))))
