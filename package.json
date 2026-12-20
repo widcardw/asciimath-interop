@@ -25,7 +25,9 @@
   ],
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-demo.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
     "test": "tsx --test test/*.test.ts",
+    "test:rust": "cargo test --manifest-path packages/tree-sitter-asciimath/Cargo.toml --lib",
     "test:grammar": "tsx --test test/grammar.test.ts",
     "test:browser": "npm run build && node scripts/browser-smoke.mjs",
     "cli": "tsx src/cli.ts",

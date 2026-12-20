@@ -133,14 +133,159 @@ The build requirements and the small wasm32 libc shim are documented in
 
 ## Development
 
+Validated on macOS (arm64) with Node 26.15.0 / npm 11.21.3 and
+rustc/cargo 1.91.1. The WASM build script is a bash script for Unix-like
+shells; Windows/WSL has not been tested.
+
+There are three kinds of build. Choose the first if you only need the web
+package from a clean checkout: the built WASM is committed, so changing the
+TypeScript wrapper does not require Rust.
+
+### 1. Clean clone → working web package (uses checked-in WASM)
+
 ```sh
-npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
-npm run test:grammar     # only the 26 grammar-tree checks
-npm run test:browser     # build and smoke-test the real browser entry
-npm run build            # clean, compile TS, bundle the demo, copy WASM
-npm run preview          # serve demo at http://127.0.0.1:4173
-npm run corpus:status    # 163-case Rust/WASM match + optional MathJSON count
+git clone https://github.com/widcardw/asciimath-interop.git
+cd asciimath-interop
+npm ci
+npm run build
 ```
 
-`test:browser` uses `playwright-core` with `CHROME_PATH`, a cached Chromium or
-a system Chrome. It fails clearly if no browser is available.
+`npm run build` does **not** rebuild either WASM file. It:
+
+1. cleans `dist/` and `demo/assets/`;
+2. compiles TypeScript to `dist/` (the JS API, declarations and CLI);
+3. bundles `demo/main.ts` with esbuild into `demo/assets/demo.js`; and
+4. copies the checked-in `vendor/rust-wasm/asciimath_bg.wasm` into
+   `demo/assets/` for the browser demo.
+
+The main web artifacts are `dist/index.js`, `dist/index.d.ts` and
+`vendor/rust-wasm/asciimath_bg.wasm`. The optional subpath also needs the
+checked-in `packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm`.
+
+Run the demo and its checks:
+
+```sh
+npm run preview          # http://127.0.0.1:4173
+npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
+npm run test:browser     # builds again, then opens the page in headless Chrome
+npm run corpus:status    # 163-case Rust/WASM match + optional MathJSON count
+npm pack --dry-run       # inspect what a future npm package would contain
+```
+
+`test:browser` uses `playwright-core`. It looks for `CHROME_PATH`, then
+Playwright's cached Chromium, then a system Chrome/Chromium. If no browser is
+installed:
+
+```sh
+npx playwright-core install chromium
+# or: export CHROME_PATH="/path/to/chrome"
+```
+
+### 2. Rebuild the Rust → WebAssembly converter from source
+
+This is the complete Wasm toolchain, needed when
+`packages/tree-sitter-asciimath/bindings/rust` or `to_latex.rs` changes. The
+Rust WASM is self-contained: parsing and conversion both happen inside it.
+
+Prerequisites:
+
+```sh
+rustup target add wasm32-unknown-unknown
+
+# Must match the wasm-bindgen version in packages/tree-sitter-asciimath/Cargo.lock
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+# macOS: only headers are needed; no WASI runtime is linked.
+brew install wasi-libc
+```
+
+The C runtime compiled into the WASM also needs a C compiler (the script
+defaults to `clang`) and an LLVM `llvm-ar` / `llvm-ranlib` that accepts wasm
+objects. Apple's default `ar` is not sufficient. Point at the tools explicitly
+when they are not in `PATH`:
+
+```sh
+export WASI_LIBC_INCLUDE="$(brew --prefix wasi-libc)/share/wasi-sysroot/include/wasm32-wasip1"
+export LLVM_AR="/path/to/llvm-ar"   # for example .../emsdk/upstream/bin/llvm-ar
+# Optional if llvm-ranlib is not next to llvm-ar:
+export LLVM_RANLIB="/path/to/llvm-ranlib"
+```
+
+On Linux, provide the equivalent wasi-libc include directory and LLVM tools.
+The script also accepts `CC_wasm32_unknown_unknown` and
+`CFLAGS_wasm32_unknown_unknown` to override the compiler and its flags.
+
+From the repository root:
+
+```sh
+npm ci
+npm run build:wasm       # writes vendor/rust-wasm/{asciimath.js,asciimath.d.ts,asciimath_bg.wasm}
+npm run build            # TypeScript + demo, now using the rebuilt WASM
+npm run check
+```
+
+`npm run build:wasm` is a small wrapper which runs
+`packages/tree-sitter-asciimath/bindings/wasm/build.sh` with
+`WASM_OUT=vendor/rust-wasm`. It runs `cargo build --release --target
+wasm32-unknown-unknown --features wasm`, then `wasm-bindgen --target web`.
+The equivalent manual commands are:
+
+```sh
+cd packages/tree-sitter-asciimath
+WASM_OUT=../../vendor/rust-wasm ./bindings/wasm/build.sh
+```
+
+If the toolchain versions changed, make sure the CLI and crate versions are
+identical (`wasm-bindgen --version` versus `Cargo.lock`); otherwise
+wasm-bindgen refuses the generated module.
+
+### 3. Only when changing the grammar
+
+The Rust converter embeds the C parser generated from `grammar.js`. The
+generated `src/parser.c`, `src/grammar.json`, `src/node-types.json`,
+`identifiers/` and the standalone grammar WASM are committed so a fresh
+checkout does not need the generator.
+
+If you edit `grammar.js` or `symbols-config.json`, regenerate and test in the
+package (Emscripten is required for the standalone grammar WASM, for example
+from emsdk; alternatively the tree-sitter CLI's `--docker` path can be used):
+
+```sh
+cd packages/tree-sitter-asciimath
+npm ci
+npm run ts:prepare       # regenerate identifiers/ from symbols-config.json
+npm run ts:generate      # regenerate src/parser.c, grammar.json and node-types.json
+npm run ts:test          # the 26 grammar-tree checks
+
+# Optional: rebuild the parser-only grammar WASM used by optional MathJSON
+# and by tree-sitter editor integrations.
+PATH="/path/to/emsdk/upstream/emscripten:$PATH" npm run ts:build:wasm -- -o tree-sitter-asciimath.wasm
+```
+
+Then return to the repository root and run `npm run build:wasm` so the Rust
+converter includes the regenerated `src/parser.c`. The standalone grammar WASM
+and the Rust converter WASM are different artifacts: the former is used by
+`web-tree-sitter` for optional MathJSON/grammar checks, the latter contains
+both parsing and LaTeX conversion for the main API.
+
+### Checks and outputs
+
+```sh
+npm run check            # tsc --noEmit + node:test (42 tests)
+npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
+npm run test:grammar     # only the 26 grammar-tree checks
+npm run test:browser     # builds and smoke-tests demo in headless Chrome
+npm run corpus:status    # must report 163/163 exact legacy LaTeX matches
+```
+
+A full release-style verification is:
+
+```sh
+npm run check
+npm run test:rust
+npm run test:browser
+npm run corpus:status
+```
+
+`test:browser` builds first; if no Chrome/Chromium is available, install it
+with the Playwright command above or set `CHROME_PATH`.
