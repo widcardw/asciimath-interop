@@ -43,21 +43,56 @@ let browser;
 try {
   await waitForServer();
   browser = await chromium.launch({ executablePath, headless: true });
-  const page = await browser.newPage();
+  const context = await browser.newContext({
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
-    () => document.querySelector('#status')?.textContent?.length > 0,
+    () => document.querySelector('#latex-output')?.textContent?.length > 0,
     undefined,
     { timeout: 15_000 },
   );
   assert.deepEqual(pageErrors, []);
-  assert.equal(await page.locator('#status').textContent(), 'converted');
+  assert.equal(await page.locator('.status').textContent(), '已转换');
   assert.equal(
-    await page.locator('#latex').textContent(),
-    '\\frac{\\sqrt{x^{2} + y^{2}}}{a + b}',
+    await page.locator('#latex-output').textContent(),
+    '\\sum_{n = 1}^{+ \\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}',
   );
+  assert.equal(await page.locator('.preview-expression .katex-display').count(), 1);
+
+  await page.locator('#asciimath-input').fill('x^2');
+  await page.waitForFunction(
+    () => document.querySelector('#latex-output')?.textContent === 'x^{2}',
+  );
+  await page.locator('.copy-button').click();
+  await page.waitForFunction(
+    () => document.querySelector('.copy-button')?.textContent === '已复制 ✓',
+  );
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'x^{2}');
+
+  await page.locator('#tab-mathjson').click();
+  await page.waitForFunction(
+    () => document.querySelector('#mathjson-output')?.textContent?.includes('"Power"'),
+    undefined,
+    { timeout: 15_000 },
+  );
+  assert.deepEqual(
+    JSON.parse((await page.locator('#mathjson-output').textContent()) ?? 'null'),
+    ['Power', 'x', 2],
+  );
+
+  await page.locator('#asciimath-input').fill('x^');
+  await page.waitForFunction(
+    () => document.querySelector('.status')?.textContent?.includes('转换失败'),
+  );
+  assert.ok(await page.locator('.diagnostics').isVisible());
+
+  const themeBefore = await page.locator('html').getAttribute('data-theme');
+  await page.locator('.icon-button').click();
+  assert.notEqual(await page.locator('html').getAttribute('data-theme'), themeBefore);
   console.log('Browser smoke test passed:', url);
 } finally {
   await browser?.close();

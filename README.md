@@ -57,11 +57,14 @@ result.diagnostics; // []
 `toLatex(source)` returns the string directly and throws
 `AsciiMathConversionError` for invalid input or a conversion failure.
 
-In a browser, pass the WASM URL explicitly. The generated demo does this:
+In a browser, pass the WASM URL explicitly. The Solid playground does this
+(Vite turns the `?url` import into a hashed asset):
 
 ```ts
+import wasmUrl from '../../vendor/rust-wasm/asciimath_bg.wasm?url';
+
 const am = await createAsciiMath({
-  rustWasm: new URL('./asciimath_bg.wasm', import.meta.url),
+  rustWasm: wasmUrl,
 });
 ```
 
@@ -112,6 +115,11 @@ After `npm run build`, use `node dist/cli.js ...`.
   converter, native bindings and the 26 upstream grammar corpus cases.
 - `src/ascii-math.ts`, `src/wasm.ts` — primary Rust WASM wrapper and API.
 - `src/mathjson.ts`, `src/lower.ts` — optional TypeScript semantic lowering.
+- `playground/` — the Solid 2 + Vite + KaTeX single-page demo. It has no
+  router and imports the library from `src/`. The KaTeX preview and the
+  optional lazily loaded MathJSON tab both use the same converter API that
+  package users call. `npm run dev:playground` starts it at
+  `http://127.0.0.1:3000`.
 - `test/latex.test.ts` — all 163 corpus cases through the Rust WASM.
 - `test/grammar.test.ts` — all 26 upstream syntax-tree cases through the
   grammar WASM.
@@ -152,20 +160,24 @@ npm run build
 
 `npm run build` does **not** rebuild either WASM file. It:
 
-1. cleans `dist/` and `demo/assets/`;
+1. cleans `dist/` and `playground/dist/`;
 2. compiles TypeScript to `dist/` (the JS API, declarations and CLI);
-3. bundles `demo/main.ts` with esbuild into `demo/assets/demo.js`; and
-4. copies the checked-in `vendor/rust-wasm/asciimath_bg.wasm` into
-   `demo/assets/` for the browser demo.
+3. builds the Solid 2 playground with Vite into `playground/dist/` (the
+   KaTeX fonts, WASM inputs and lazy MathJSON chunk are emitted as hashed
+   assets next to `index.html`).
 
 The main web artifacts are `dist/index.js`, `dist/index.d.ts` and
 `vendor/rust-wasm/asciimath_bg.wasm`. The optional subpath also needs the
 checked-in `packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm`.
+Playground source is not included in the npm tarball; it is a development app
+and a deployable static site under `playground/dist/`.
 
 Run the demo and its checks:
 
 ```sh
 npm run preview          # http://127.0.0.1:4173
+npm run dev:playground   # Vite dev server at http://127.0.0.1:3000
+npm run build:playground # only rebuild the Solid playground
 npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
 npm run test:browser     # builds again, then opens the page in headless Chrome
 npm run corpus:status    # 163-case Rust/WASM match + optional MathJSON count
@@ -220,7 +232,7 @@ From the repository root:
 ```sh
 npm ci
 npm run build:wasm       # writes vendor/rust-wasm/{asciimath.js,asciimath.d.ts,asciimath_bg.wasm}
-npm run build            # TypeScript + demo, now using the rebuilt WASM
+npm run build            # TypeScript + Solid playground, now using the rebuilt WASM
 npm run check
 ```
 
@@ -274,7 +286,7 @@ both parsing and LaTeX conversion for the main API.
 npm run check            # tsc --noEmit + node:test (42 tests)
 npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
 npm run test:grammar     # only the 26 grammar-tree checks
-npm run test:browser     # builds and smoke-tests demo in headless Chrome
+npm run test:browser     # builds and smoke-tests the Solid playground in headless Chrome
 npm run corpus:status    # must report 163/163 exact legacy LaTeX matches
 ```
 
@@ -289,3 +301,8 @@ npm run corpus:status
 
 `test:browser` builds first; if no Chrome/Chromium is available, install it
 with the Playwright command above or set `CHROME_PATH`.
+
+The browser smoke test exercises the real single-page flow: WASM boot,
+KaTeX rendering, updating the input, lazy MathJSON tab loading, and an invalid
+formula diagnostic. The Vite dev server and playground use root
+`node_modules`; there is no second nested package to install.

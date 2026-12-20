@@ -24,8 +24,10 @@
     "packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
   ],
   "scripts": {
-    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/build-demo.mjs",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && npm run build:playground",
+    "build:playground": "vite build --config playground/vite.config.ts",
     "build:wasm": "node scripts/build-wasm.mjs",
+    "dev:playground": "vite --config playground/vite.config.ts",
     "test": "tsx --test test/*.test.ts",
     "test:rust": "cargo test --manifest-path packages/tree-sitter-asciimath/Cargo.toml --lib",
     "test:grammar": "tsx --test test/grammar.test.ts",
@@ -33,7 +35,7 @@
     "cli": "tsx src/cli.ts",
     "corpus:status": "tsx scripts/corpus-status.ts",
     "preview": "node scripts/serve-demo.mjs",
-    "check": "tsc --noEmit -p tsconfig.json && npm test"
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p playground/tsconfig.json && npm test"
   },
   "keywords": [
     "asciimath",
@@ -46,12 +48,17 @@
     "web-tree-sitter": "^0.27.3"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
     "@types/js-yaml": "^4.0.9",
+    "@types/katex": "^0.16.8",
     "@types/node": "^24.10.1",
-    "esbuild": "^0.25.12",
     "js-yaml": "^5.6.1",
+    "katex": "^0.19.1",
     "playwright-core": "^1.66.1",
+    "solid-js": "^2.0.6",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
   }
 }

@@ -19,7 +19,7 @@ export async function initializeRustWasm(wasmUrl?: string | URL): Promise<void> 
     if (href.startsWith('file:')) {
       // Kept dynamic so a browser bundle never includes Node-only code.
       const nodeFs = 'node:fs/promises';
-      const { readFile } = await import(nodeFs) as {
+      const { readFile } = await import(/* @vite-ignore */ nodeFs) as {
         readFile(path: string | URL): Promise<Uint8Array>;
       };
       moduleOrPath = await readFile(target instanceof URL ? target : new URL(target));
