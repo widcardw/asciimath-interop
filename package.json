@@ -12,6 +12,7 @@
     "ts:build:wasm": "tree-sitter build --wasm",
     "rust:build": "cd bindings/rust && cargo build --release",
     "rust:test": "cd bindings/rust && cargo test",
+    "wasm:build": "bash bindings/wasm/build.sh",
     "node:build": "node-gyp rebuild",
     "node:copy-lib": "node scripts/copy_rust_lib.js",
     "node:rebuild": "npm run rust:build && npm run node:build && npm run node:copy-lib",

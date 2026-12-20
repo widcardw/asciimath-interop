@@ -90,6 +90,22 @@ const tree = parser.parse('sqrt(a^2 + b^2)');
 | `npm run python:test` | Run Python binding tests |
 | `npm run python:test-ffi` | Run Python FFI binding tests |
 
+### Browser WASM
+
+The browser target compiles the same Rust parser and `to_latex.rs` converter
+with `wasm-bindgen`; it does not use the native FFI wrappers or
+`web-tree-sitter` at conversion time.
+
+```sh
+./bindings/wasm/build.sh
+# or: npm run wasm:build
+```
+
+It writes `asciimath.js`, its type declarations and `asciimath_bg.wasm` to
+`bindings/wasm/pkg/` (override with `WASM_OUT`). The generated module exposes
+`toLatex(input: string)`. See `bindings/wasm/README.md` for build prerequisites
+and the small libc shim used by the browser-only wasm32 build.
+
 ### Development Commands
 
 | Command | Description |
@@ -145,6 +161,7 @@ This project uses a hybrid architecture:
    - Python: Uses ctypes to call Rust functions
    - Rust: Direct library usage
    - C: Thin wrapper library that dynamically loads Rust FFI functions
+   - Browser: `wasm-bindgen` module with its own parser and converter inside one WASM binary
 
 ## Roadmap
 
@@ -156,6 +173,7 @@ This project uses a hybrid architecture:
 - [x] Node.js bindings with dynamic library loading
 - [x] Python bindings
 - [x] Python FFI bindings (direct Rust library access)
+- [x] Browser WASM binding for the Rust converter
 
 ### In Progress / Planned
 - [x] C language bindings ✓
@@ -164,7 +182,6 @@ This project uses a hybrid architecture:
 - [ ] Additional language bindings (Go, Swift)
 - [ ] `to_mathml` conversion
 - [ ] Performance optimizations
-- [ ] WebAssembly build target
 
 ## Troubleshooting
 

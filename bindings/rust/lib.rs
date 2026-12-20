@@ -20,6 +20,8 @@
 
 mod node_type;
 mod to_latex;
+#[cfg(all(target_arch = "wasm32", feature = "wasm"))]
+mod wasm;
 use tree_sitter_language::LanguageFn;
 use std::ffi::CStr;
 use std::os::raw::{c_char, c_uint};
@@ -66,6 +68,23 @@ fn get_transformer() -> &'static Mutex<(tree_sitter::Parser, AsciiMathToLatex)> 
               .expect("Error loading AsciiMath parser");
         Mutex::new((parser, AsciiMathToLatex::new()))
     })
+}
+
+/// Convert an AsciiMath string using the same Rust parser and LaTeX emitter
+/// as the native API and the browser WASM binding.
+pub fn convert_to_latex(input: &str) -> Result<String, String> {
+    let transformer = get_transformer();
+    let result = match transformer.lock() {
+        Ok(mut guard) => {
+            let (parser, transformer) = &mut *guard;
+            let tree = parser
+                .parse(input, None)
+                .ok_or_else(|| "tree-sitter did not return a tree".to_string())?;
+            transformer.to_latex(tree.root_node(), input.as_bytes())
+        }
+        Err(_) => return Err("converter lock is poisoned".to_string()),
+    };
+    result
 }
 
 /// Represents a string with its length for C ABI compatibility
@@ -123,21 +142,9 @@ pub extern "C" fn directly_to_latex(input: *const c_char) -> *mut FfiString {
         Err(_) => return ptr::null_mut()
     };
     
-    // Transform to LaTeX
-    let tr = get_transformer();
-    let result = match tr.lock() {
-        Ok(mut guard) => {
-            let (parser, transformer) = &mut *guard;
-            let tree = match parser.parse(input_str, None) {
-                Some(tree) => tree,
-                None => return ptr::null_mut(),
-            };
-            let root_node = tree.root_node();
-            match transformer.to_latex(root_node, input_str.as_bytes()) {
-                Ok(res2) => res2,
-                Err(_) => return ptr::null_mut(),
-            }
-        },
+    // Transform to LaTeX through the same core used by the WASM binding.
+    let result = match convert_to_latex(input_str) {
+        Ok(result) => result,
         Err(_) => return ptr::null_mut(),
     };
 

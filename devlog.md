@@ -1,5 +1,14 @@
 # Dev Log (纯吐槽)
 
+## 2026.12.20
+
+补上了浏览器 WASM 的可用实现。之前失败的关键是把浏览器里的 tree 传给另一个
+WASM 转换器；现在由 `bindings/wasm/build.sh` 把 Rust parser、tree-sitter C
+runtime、grammar 和 `to_latex.rs` 编进同一个模块，只跨边界传输入/输出字符串。
+CommonJS 包装层不再进入浏览器。`wasm-bindgen` 生成 web target 的 JS 胶水，
+没有 WASI 运行时依赖。原生 C/Python/Node 绑定仍走原来的 Rust 动态库，两边调用
+同一个 `convert_to_latex()`。
+
 ## 2025.12.28
 
 想尝试加上浏览器上 WASM 的支持，看到 [NPM](https://www.npmjs.com/package/web-tree-sitter) 的教程可兴奋了，觉得将 `bindings/rust/to_latex.rs` 用 WASM 导出之后，以下面的 Pipeline 似乎是非常合理的
