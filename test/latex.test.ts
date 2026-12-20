@@ -54,7 +54,7 @@ test('keeps Rust conversion failures structured in tryToLatex()', () => {
   const result = am.tryToLatex('x^');
   assert.equal(result.latex, null);
   assert.equal(result.diagnostics[0]?.code, 'conversion-error');
-  assert.match(result.diagnostics[0]?.message ?? '', /Unknown token/);
+  assert.match(result.diagnostics[0]?.message ?? '', /syntax errors/);
   assert.throws(
     () => am.toLatex('x^'),
     (error: unknown) => {
@@ -64,5 +64,20 @@ test('keeps Rust conversion failures structured in tryToLatex()', () => {
         error.result.diagnostics.length === 1
       );
     },
+  );
+});
+
+test('an incomplete determinant is a normal error and the converter stays usable', () => {
+  for (const input of ['|[a,b]', '|[a,b]|']) {
+    const result = am.tryToLatex(input);
+    assert.equal(result.latex, null);
+    assert.equal(result.diagnostics[0]?.code, 'conversion-error');
+    assert.doesNotMatch(result.diagnostics[0]?.message ?? '', /unreachable/);
+  }
+
+  assert.equal(am.toLatex('x^2'), 'x^{2}');
+  assert.equal(
+    am.toLatex('|[a,b], [c,d]|'),
+    '\\left|\\begin{array}{cc} a & b \\\\ c & d \\end{array}\\right|',
   );
 });

@@ -80,7 +80,11 @@ pub fn convert_to_latex(input: &str) -> Result<String, String> {
             let tree = parser
                 .parse(input, None)
                 .ok_or_else(|| "tree-sitter did not return a tree".to_string())?;
-            transformer.to_latex(tree.root_node(), input.as_bytes())
+            let root = tree.root_node();
+            if root.has_error() {
+                return Err("input contains syntax errors".to_string());
+            }
+            transformer.to_latex(root, input.as_bytes())
         }
         Err(_) => return Err("converter lock is poisoned".to_string()),
     };
@@ -207,6 +211,13 @@ mod tests {
         let result = transformer.to_latex(root_node, code.as_bytes()).unwrap();
 
         assert_eq!(result, "x^{2}");
+    }
+
+    #[test]
+    fn test_malformed_input_does_not_poison_the_converter() {
+        assert!(convert_to_latex("|[a,b]").is_err());
+        assert_eq!(convert_to_latex("x^2").unwrap(), "x^{2}");
+        assert!(convert_to_latex("sqrt x^3").is_ok());
     }
 
     #[derive(Deserialize)]

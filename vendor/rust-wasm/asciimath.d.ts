@@ -7,16 +7,16 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly calloc: (a: number, b: number) => number;
+    readonly free: (a: number) => void;
+    readonly malloc: (a: number) => number;
+    readonly realloc: (a: number, b: number) => number;
     readonly directly_to_latex: (a: number) => number;
     readonly ffi_string_data: (a: number) => number;
     readonly ffi_string_len: (a: number) => number;
     readonly free_ffi_string: (a: number) => void;
     readonly reexport_tree_sitter_asciimath: () => number;
     readonly toLatex: (a: number, b: number) => [number, number, number, number];
-    readonly calloc: (a: number, b: number) => number;
-    readonly free: (a: number) => void;
-    readonly malloc: (a: number) => number;
-    readonly realloc: (a: number, b: number) => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

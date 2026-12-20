@@ -186,7 +186,7 @@ impl AsciiMathToLatex {
             NodeType::BigEqualExpr => self.big_equal_expr_to_latex(node, source),
             NodeType::RightAssociativeExpr => self.right_associative_expr_to_latex(node, source),
             NodeType::MultilineExpr => self.multiline_expr_to_latex(node, source),
-            NodeType::MatrixRowExpr => panic!("Cannot meet matrix row in `to_latex`! The process should be within Matrix or MatrixSingleRow!"),
+            NodeType::MatrixRowExpr => Err("Cannot convert a bare matrix row".to_string()),
             NodeType::LiteralString => {
                 let t = node.utf8_text(source).expect("Cannot decode string!");
                 Ok(format!("\\text{{{}}}", t[1..t.len() - 1].to_string()))

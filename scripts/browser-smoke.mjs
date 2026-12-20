@@ -90,6 +90,19 @@ try {
     document.querySelector('.status')?.textContent?.includes('转换失败'),
   );
   assert.ok(await page.locator('.diagnostics').isVisible());
+  await page.locator('#asciimath-input').fill('|[a,b]');
+  await page.waitForFunction(() =>
+    document.querySelector('.diagnostics')?.textContent?.includes('syntax errors'),
+  );
+  assert.doesNotMatch((await page.locator('.diagnostics').textContent()) ?? '', /unreachable/);
+  await page.locator('#asciimath-input').fill('|[a,b], [c,d]|');
+  await page.waitForFunction(() =>
+    document.querySelector('.status')?.textContent?.includes('已转换'),
+  );
+  await page.locator('#asciimath-input').fill('x^2');
+  await page.waitForFunction(() =>
+    document.querySelector('.status')?.textContent?.includes('已转换'),
+  );
 
   await page.locator('.cheat-category', { hasText: '希腊字母' }).click();
   await page.waitForFunction(() => document.querySelectorAll('.cheat-item').length === 51);

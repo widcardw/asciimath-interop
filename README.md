@@ -300,7 +300,7 @@ npm run format           # oxfmt --write .
 ### Checks and outputs
 
 ```sh
-npm run check            # oxlint + oxfmt check + TypeScript checks + node:test (45 tests)
+npm run check            # oxlint + oxfmt check + TypeScript checks + node:test (46 tests)
 npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
 npm run test:grammar     # only the 29 grammar-tree checks
 npm run test:browser     # builds and smoke-tests the Solid playground in headless Chrome
