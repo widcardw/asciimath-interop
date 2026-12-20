@@ -1,6 +1,6 @@
 {
   "name": "asciimath-interop",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Original AsciiMath to LaTeX through Rust WASM, with optional MathJSON export",
   "keywords": [
@@ -56,6 +56,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/katex": "^0.16.8",
     "@types/node": "^24.10.1",
+    "bumpp": "^12.3.0",
     "js-yaml": "^5.6.1",
     "katex": "^0.19.1",
     "oxfmt": "^0.83.0",
