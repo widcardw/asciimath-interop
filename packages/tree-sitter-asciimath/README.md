@@ -10,7 +10,7 @@
 [![npm version](https://img.shields.io/npm/v/tree-sitter-asciimath)](https://www.npmjs.com/package/tree-sitter-asciimath)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A Tree-sitter grammar for parsing AsciiMath expressions with built-in conversion to LaTeX format. This package provides bindings for multiple languages including Rust, Node.js, and Python.
+A Tree-sitter grammar for parsing AsciiMath expressions with Rust-based conversion to LaTeX and Presentation MathML. This package provides bindings for multiple languages including Rust, Node.js, and Python.
 
 References
 
@@ -185,7 +185,7 @@ This project uses a hybrid architecture:
 - [ ] Remove redundant precedences in grammar
 - [ ] Add more corner case tests (`a/b/c/d`, `x^y^z`, etc.)
 - [ ] Additional language bindings (Go, Swift)
-- [ ] `to_mathml` conversion
+- [x] `to_mathml` conversion
 - [ ] Performance optimizations
 
 ## Troubleshooting

@@ -9,8 +9,7 @@ const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
 
 try {
-  // The main path is the existing Rust converter compiled to WASM. The
-  // optional MathJSON converter is loaded lazily only when requested.
+  // Both outputs come from the Rust converter compiled to WASM.
   const am = await createAsciiMath({ rustWasm: wasmUrl });
   render(() => <App am={am} />, root);
 } catch (error) {

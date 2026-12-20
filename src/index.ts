@@ -4,7 +4,6 @@ export {
   type Diagnostic,
   type DiagnosticCode,
   type LatexResult,
-  type MathJsonResult,
+  type MathMlResult,
   type SourceSpan,
 } from './model.js';
-export { isMathJsonCall, type MathJsonCall, type MathJsonExpression } from './math-json.js';

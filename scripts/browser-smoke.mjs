@@ -73,17 +73,30 @@ try {
   );
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'x^{2}');
 
-  await page.locator('#tab-mathjson').click();
+  await page.locator('#tab-mathml').click();
   await page.waitForFunction(
-    () => document.querySelector('#mathjson-output')?.textContent?.includes('"Power"'),
+    () =>
+      document
+        .querySelector('#mathml-output')
+        ?.textContent?.includes('<msup><mi>x</mi><mn>2</mn></msup>'),
     undefined,
     { timeout: 15_000 },
   );
-  assert.deepEqual(JSON.parse((await page.locator('#mathjson-output').textContent()) ?? 'null'), [
-    'Power',
-    'x',
-    2,
-  ]);
+  assert.equal(await page.locator('.preview-expression math').count(), 1);
+  assert.equal(await page.locator('.preview-expression math msup mn').textContent(), '2');
+  assert.ok(
+    (await page.locator('#mathml-output').textContent())?.startsWith(
+      '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">',
+    ),
+  );
+  await page.locator('.copy-button').click();
+  await page.waitForFunction(
+    () => document.querySelector('.copy-button')?.textContent === '已复制 ✓',
+  );
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await page.locator('#mathml-output').textContent(),
+  );
 
   await page.locator('#asciimath-input').fill('x^');
   await page.waitForFunction(() =>

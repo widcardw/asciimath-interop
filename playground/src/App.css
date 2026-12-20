@@ -435,6 +435,16 @@ button {
   margin: 0;
 }
 
+.preview-expression-mathml {
+  width: 100%;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  text-align: center;
+}
+
+.preview-expression-mathml math {
+  display: block;
+}
+
 .preview-placeholder {
   max-width: 300px;
   color: var(--muted);
@@ -521,15 +531,6 @@ button {
   background: var(--accent-soft);
 }
 
-.optional-label {
-  padding: 1px 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  font-size: 0.61rem;
-  font-weight: 500;
-  opacity: 0.8;
-}
-
 .copy-button {
   margin-left: auto;
   padding: 6px 11px;
@@ -566,41 +567,6 @@ button {
 .code-block code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.output-message {
-  min-height: 88px;
-  margin: 0;
-  padding: 20px;
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.7;
-}
-
-.output-message p {
-  margin: 0 0 6px;
-}
-
-.output-message p:last-child {
-  margin-bottom: 0;
-}
-
-.output-note {
-  color: var(--faint);
-  font-size: 0.78rem;
-}
-
-.text-button {
-  margin-top: 4px;
-  padding: 0;
-  border: 0;
-  color: var(--accent);
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .copy-error {

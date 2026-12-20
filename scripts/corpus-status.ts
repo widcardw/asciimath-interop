@@ -3,7 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'js-yaml';
 import { createAsciiMath } from '../src/index.js';
-import { createMathJsonConverter } from '../src/mathjson.js';
 
 interface CorpusCase {
   readonly input: string;
@@ -35,9 +34,3 @@ if (failures.length > 0 || process.argv.includes('--diff')) {
     console.log('  actual  :', JSON.stringify(failure.actual));
   }
 }
-
-const converter = await createMathJsonConverter();
-const mathJsonCount = cases.filter(
-  (item) => converter.tryToMathJSON(item.input).mathJson !== null,
-).length;
-console.log(`Optional MathJSON lowering currently covers: ${mathJsonCount}`);

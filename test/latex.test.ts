@@ -38,7 +38,7 @@ test('matches all 166 upstream LaTeX conversion cases', () => {
   assert.deepEqual(failures, []);
 });
 
-test('Rust conversion covers syntax outside the optional MathJSON slice', () => {
+test('Rust conversion covers syntax beyond the primary conversion corpus', () => {
   assert.equal(
     am.toLatex('[[1,2],[3,4]]'),
     '\\left[\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}\\right]',

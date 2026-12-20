@@ -1,4 +1,7 @@
-import initRustWasm, { toLatex as rustToLatex } from '../vendor/rust-wasm/asciimath.js';
+import initRustWasm, {
+  toLatex as rustToLatex,
+  toMathML as rustToMathML,
+} from '../vendor/rust-wasm/asciimath.js';
 
 let initPromise: Promise<void> | null = null;
 
@@ -34,4 +37,8 @@ export async function initializeRustWasm(wasmUrl?: string | URL): Promise<void> 
 
 export function convertWithRust(source: string): string {
   return rustToLatex(source);
+}
+
+export function convertToMathMLWithRust(source: string): string {
+  return rustToMathML(source);
 }

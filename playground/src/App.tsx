@@ -1,12 +1,11 @@
 import { For, Show, createEffect, createMemo, createSignal, onCleanup } from 'solid-js';
 import katex from 'katex';
 import type { AsciiMath } from '../../src/index.js';
-import type { MathJsonConverter } from '../../src/mathjson.js';
 import CheatSheet from './CheatSheet';
 import { DEFAULT_INPUT, EXAMPLES } from './examples';
 
 type Theme = 'light' | 'dark';
-type OutputTab = 'latex' | 'mathjson';
+type OutputTab = 'latex' | 'mathml';
 
 interface PreviewState {
   readonly html: string;
@@ -34,17 +33,23 @@ export default function App(props: { am: AsciiMath }) {
   const [tab, setTab] = createSignal<OutputTab>('latex');
   const [copied, setCopied] = createSignal<OutputTab | null>(null);
   const [copyError, setCopyError] = createSignal('');
-  const [mathJsonConverter, setMathJsonConverter] = createSignal<MathJsonConverter | null>(null);
-  const [mathJsonLoading, setMathJsonLoading] = createSignal(false);
-  const [mathJsonError, setMathJsonError] = createSignal('');
 
-  let mathJsonLoad: Promise<void> | null = null;
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const result = createMemo(() => props.am.tryToLatex(input()));
+  const latexResult = createMemo(() => props.am.tryToLatex(input()));
+  const mathmlResult = createMemo(() => props.am.tryToMathML(input()));
+  const resultValue = () => (tab() === 'latex' ? latexResult().latex : mathmlResult().mathml);
+  const diagnostics = () =>
+    tab() === 'latex' ? latexResult().diagnostics : mathmlResult().diagnostics;
 
   const preview = createMemo<PreviewState>(() => {
-    const latex = result().latex;
+    if (tab() === 'mathml') {
+      const mathml = mathmlResult().mathml;
+      if (mathml === null || mathml.trim() === '') return { html: '', error: null };
+      return { html: mathml, error: null };
+    }
+
+    const latex = latexResult().latex;
     if (latex === null || latex.trim() === '') return { html: '', error: null };
     try {
       return {
@@ -60,20 +65,7 @@ export default function App(props: { am: AsciiMath }) {
     }
   });
 
-  const mathJsonResult = createMemo(() => {
-    if (tab() !== 'mathjson') return null;
-    const converter = mathJsonConverter();
-    return converter ? converter.tryToMathJSON(input()) : null;
-  });
-
-  const jsonText = createMemo(() => {
-    const mathJson = mathJsonResult()?.mathJson;
-    return mathJson == null ? '' : JSON.stringify(mathJson, null, 2);
-  });
-
-  const copyValue = createMemo(() => {
-    return tab() === 'latex' ? result().latex : jsonText() || null;
-  });
+  const copyValue = createMemo(() => resultValue());
 
   createEffect(
     () => theme(),
@@ -109,7 +101,6 @@ export default function App(props: { am: AsciiMath }) {
 
   function chooseTab(next: OutputTab): void {
     setTab(next);
-    if (next === 'mathjson') void loadMathJson();
   }
 
   function pickFromCheatSheet(code: string): void {
@@ -119,34 +110,6 @@ export default function App(props: { am: AsciiMath }) {
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',
     });
-  }
-
-  function loadMathJson(): Promise<void> {
-    if (mathJsonConverter()) return Promise.resolve();
-    if (mathJsonLoad) return mathJsonLoad;
-
-    setMathJsonLoading(true);
-    setMathJsonError('');
-    mathJsonLoad = (async () => {
-      try {
-        const [semantic, runtimeWasm, grammarWasm] = await Promise.all([
-          import('../../src/mathjson.js'),
-          import('web-tree-sitter/web-tree-sitter.wasm?url'),
-          import('../../packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm?url'),
-        ]);
-        const converter = await semantic.createMathJsonConverter({
-          runtimeWasm: runtimeWasm.default,
-          grammarWasm: grammarWasm.default,
-        });
-        setMathJsonConverter(() => converter);
-      } catch (error) {
-        setMathJsonError(errorMessage(error));
-        mathJsonLoad = null;
-      } finally {
-        setMathJsonLoading(false);
-      }
-    })();
-    return mathJsonLoad;
   }
 
   async function copyOutput(kind: OutputTab): Promise<void> {
@@ -164,10 +127,10 @@ export default function App(props: { am: AsciiMath }) {
     }
   }
 
-  const statusGood = () => result().latex !== null && preview().error === null;
+  const statusGood = () => resultValue() !== null && preview().error === null;
   const statusText = () => {
     if (preview().error !== null) return '渲染失败';
-    return result().latex !== null ? '已转换' : '转换失败';
+    return resultValue() !== null ? '已转换' : '转换失败';
   };
 
   return (
@@ -224,7 +187,8 @@ export default function App(props: { am: AsciiMath }) {
           <p class="intro-kicker">原版 AsciiMath · 只做转换</p>
           <h1>写下公式，看到它真实的样子。</h1>
           <p class="intro-copy">
-            输入原版 AsciiMath，使用 Rust 解析器生成 LaTeX，再由 KaTeX 在浏览器中排版。
+            输入原版 AsciiMath，使用 Rust 解析器生成 LaTeX 或展示型 MathML。LaTeX 由 KaTeX
+            渲染，MathML 由浏览器原生渲染。
             <br />
             没有表达式求值，也没有另一套语义树挡在中间。
           </p>
@@ -270,7 +234,9 @@ export default function App(props: { am: AsciiMath }) {
 
           <section class="panel preview-panel" aria-labelledby="preview-heading">
             <div class="panel-head">
-              <h2 id="preview-heading">KaTeX Preview</h2>
+              <h2 id="preview-heading">
+                {tab() === 'mathml' ? 'MathML Preview' : 'KaTeX Preview'}
+              </h2>
               <span
                 class={`status ${statusGood() ? 'status-good' : 'status-bad'}`}
                 aria-live="polite"
@@ -283,18 +249,21 @@ export default function App(props: { am: AsciiMath }) {
               {preview().error !== null ? (
                 <div class="preview-placeholder preview-error">{preview().error}</div>
               ) : preview().html !== '' ? (
-                <div class="preview-expression" innerHTML={preview().html} />
+                <div
+                  class={`preview-expression ${
+                    tab() === 'mathml' ? 'preview-expression-mathml' : ''
+                  }`}
+                  innerHTML={preview().html}
+                />
               ) : (
                 <div class="preview-placeholder">
-                  {result().diagnostics.length > 0
-                    ? '暂时无法转换这段输入。'
-                    : '输入公式后在此预览。'}
+                  {diagnostics().length > 0 ? '暂时无法转换这段输入。' : '输入公式后在此预览。'}
                 </div>
               )}
             </div>
-            <Show when={result().diagnostics.length > 0}>
+            <Show when={diagnostics().length > 0}>
               <div class="diagnostics" role="alert">
-                <For each={result().diagnostics}>
+                <For each={diagnostics()}>
                   {(diagnostic) => (
                     <p>
                       <span>{diagnostic.code}</span>
@@ -322,16 +291,15 @@ export default function App(props: { am: AsciiMath }) {
                 LaTeX
               </button>
               <button
-                id="tab-mathjson"
-                class={`tab ${tab() === 'mathjson' ? 'is-active' : ''}`}
+                id="tab-mathml"
+                class={`tab ${tab() === 'mathml' ? 'is-active' : ''}`}
                 type="button"
                 role="tab"
-                aria-selected={tab() === 'mathjson' ? 'true' : 'false'}
+                aria-selected={tab() === 'mathml' ? 'true' : 'false'}
                 aria-controls="output"
-                onClick={() => chooseTab('mathjson')}
+                onClick={() => chooseTab('mathml')}
               >
-                MathJSON
-                <span class="optional-label">可选</span>
+                MathML
               </button>
             </div>
             <Show when={copyValue() !== null}>
@@ -344,28 +312,12 @@ export default function App(props: { am: AsciiMath }) {
           <div id="output" role="tabpanel" aria-labelledby={`tab-${tab()}`}>
             {tab() === 'latex' ? (
               <pre class="code-block">
-                <code id="latex-output">{result().latex ?? '—'}</code>
-              </pre>
-            ) : mathJsonLoading() ? (
-              <p class="output-message">正在加载可选的 MathJSON 转换器…</p>
-            ) : mathJsonError() !== '' ? (
-              <div class="output-message">
-                <p>MathJSON 转换器加载失败：{mathJsonError()}</p>
-                <button class="text-button" type="button" onClick={() => void loadMathJson()}>
-                  重试
-                </button>
-              </div>
-            ) : !mathJsonConverter() ? (
-              <p class="output-message">点击 MathJSON 标签加载可选的语义转换器。</p>
-            ) : mathJsonResult()?.mathJson != null ? (
-              <pre class="code-block">
-                <code id="mathjson-output">{jsonText()}</code>
+                <code id="latex-output">{latexResult().latex ?? '—'}</code>
               </pre>
             ) : (
-              <div class="output-message">
-                <p>这个输入暂时超出了可选的 MathJSON lowering 范围。</p>
-                <p class="output-note">LaTeX 主路径不受影响；MathJSON 目前只覆盖基础语义子集。</p>
-              </div>
+              <pre class="code-block">
+                <code id="mathml-output">{mathmlResult().mathml ?? '—'}</code>
+              </pre>
             )}
             <Show when={copyError() !== ''}>
               <p class="copy-error" role="alert">
@@ -379,12 +331,12 @@ export default function App(props: { am: AsciiMath }) {
 
         <footer class="footer">
           <span>
-            Rust 解析器 + <code>to_latex.rs</code> → WebAssembly
+            Rust 解析器 + <code>to_latex.rs</code> / <code>to_mathml.rs</code> → WebAssembly
           </span>
           <span class="footer-divider" aria-hidden="true">
             ·
           </span>
-          <span>HTML 排版由 KaTeX 完成</span>
+          <span>LaTeX → KaTeX · MathML → 浏览器原生渲染</span>
           <span class="footer-divider" aria-hidden="true">
             ·
           </span>

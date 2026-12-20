@@ -1,5 +1,3 @@
-import type { MathJsonExpression } from './math-json.js';
-
 export interface SourceSpan {
   readonly start: number;
   readonly end: number;
@@ -25,17 +23,17 @@ export interface LatexResult {
   readonly diagnostics: readonly Diagnostic[];
 }
 
-export interface MathJsonResult {
+export interface MathMlResult {
   readonly source: string;
-  /** Null when the optional TypeScript semantic lowering does not support the input. */
-  readonly mathJson: MathJsonExpression | null;
+  /** Null when the Rust converter reported an error. */
+  readonly mathml: string | null;
   readonly diagnostics: readonly Diagnostic[];
 }
 
 export class AsciiMathConversionError extends Error {
-  readonly result: LatexResult | MathJsonResult;
+  readonly result: LatexResult | MathMlResult;
 
-  constructor(result: LatexResult | MathJsonResult) {
+  constructor(result: LatexResult | MathMlResult) {
     const first = result.diagnostics[0];
     super(first ? `${first.code}: ${first.message}` : 'AsciiMath conversion failed');
     this.name = 'AsciiMathConversionError';

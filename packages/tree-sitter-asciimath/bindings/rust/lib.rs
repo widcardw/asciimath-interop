@@ -20,6 +20,7 @@
 
 mod node_type;
 mod to_latex;
+mod to_mathml;
 #[cfg(all(target_arch = "wasm32", feature = "wasm"))]
 mod wasm;
 use tree_sitter_language::LanguageFn;
@@ -89,6 +90,13 @@ pub fn convert_to_latex(input: &str) -> Result<String, String> {
         Err(_) => return Err("converter lock is poisoned".to_string()),
     };
     result
+}
+
+/// Convert an AsciiMath string to Presentation MathML through the same Rust
+/// parser and LaTeX emitter used by the native and WASM APIs.
+pub fn convert_to_mathml(input: &str) -> Result<String, String> {
+    let latex = convert_to_latex(input)?;
+    to_mathml::latex_to_mathml(&latex)
 }
 
 /// Represents a string with its length for C ABI compatibility
@@ -251,5 +259,33 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn test_mathml_common_cases() {
+        let test_cases_content = include_str!("../test_cases/common_cases.yml");
+        let test_cases: Vec<TestCase> =
+            serde_yaml::from_str(test_cases_content).expect("Cannot deserialize yaml");
+        let mut failures = Vec::new();
+
+        for case in &test_cases {
+            match convert_to_mathml(&case.input) {
+                Ok(mathml) => {
+                    if !mathml.starts_with(
+                        r#"<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">"#,
+                    ) || !mathml.ends_with("</math>")
+                    {
+                        failures.push(format!("{} => {}", case.input, mathml));
+                    }
+                }
+                Err(error) => failures.push(format!("{} => {}", case.input, error)),
+            }
+        }
+
+        assert!(
+            failures.is_empty(),
+            "MathML conversion failed for:\n{}",
+            failures.join("\n")
+        );
     }
 }

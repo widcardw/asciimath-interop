@@ -3,6 +3,8 @@
 
 export function toLatex(input: string): string;
 
+export function toMathML(input: string): string;
+
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
@@ -17,6 +19,7 @@ export interface InitOutput {
     readonly free_ffi_string: (a: number) => void;
     readonly reexport_tree_sitter_asciimath: () => number;
     readonly toLatex: (a: number, b: number) => [number, number, number, number];
+    readonly toMathML: (a: number, b: number) => [number, number, number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

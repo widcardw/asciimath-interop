@@ -3,11 +3,10 @@ import { createAsciiMath } from './ascii-math.js';
 
 const HELP = `Usage:
   asciimath-interop to-latex <formula>
-  asciimath-interop to-mathjson <formula>
+  asciimath-interop to-mathml <formula>
 
 With no formula argument, the formula is read from stdin.
-to-latex uses the Rust converter compiled to WASM. to-mathjson uses the
-separate, optional TypeScript semantic lowering and currently supports less.
+Both commands use the Rust converter compiled to WASM.
 An error exits with code 1 and a diagnostic.
 `;
 
@@ -26,14 +25,15 @@ if (command === '--help' || command === '-h' || command === 'help') {
   process.exit(0);
 }
 
-if (!['to-latex', 'to-mathjson'].includes(command)) {
+if (command !== 'to-latex' && command !== 'to-mathml') {
   process.stderr.write(`Unknown command: ${command}\n\n${HELP}`);
   process.exit(2);
 }
 
 const input = await readInput(args);
+const am = await createAsciiMath();
+
 if (command === 'to-latex') {
-  const am = await createAsciiMath();
   const result = am.tryToLatex(input);
   if (result.latex === null) {
     for (const diagnostic of result.diagnostics) {
@@ -45,10 +45,8 @@ if (command === 'to-latex') {
   }
   process.stdout.write(`${result.latex}\n`);
 } else {
-  const { createMathJsonConverter } = await import('./mathjson.js');
-  const converter = await createMathJsonConverter();
-  const result = converter.tryToMathJSON(input);
-  if (result.mathJson === null) {
+  const result = am.tryToMathML(input);
+  if (result.mathml === null) {
     for (const diagnostic of result.diagnostics) {
       process.stderr.write(
         `${diagnostic.code} at ${diagnostic.span.start}..${diagnostic.span.end}: ${diagnostic.message}\n`,
@@ -56,5 +54,5 @@ if (command === 'to-latex') {
     }
     process.exit(1);
   }
-  process.stdout.write(`${JSON.stringify(result.mathJson, null, 2)}\n`);
+  process.stdout.write(`${result.mathml}\n`);
 }

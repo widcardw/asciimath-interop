@@ -1,8 +1,9 @@
 # asciimath-interop
 
-Original AsciiMath → LaTeX, using the Rust parser and `to_latex.rs` converter
-from [`packages/tree-sitter-asciimath`](./packages/tree-sitter-asciimath)
-compiled to WebAssembly. The package moved from the archived
+Original AsciiMath → LaTeX and Presentation MathML, using the Rust parser and
+the `to_latex.rs` / `to_mathml.rs` converters from
+[`packages/tree-sitter-asciimath`](./packages/tree-sitter-asciimath) compiled
+to WebAssembly. The package moved from the archived
 [`tree-sitter-asciimath`](https://github.com/widcardw/tree-sitter-asciimath)
 repository; its Git history is preserved under `packages/`.
 
@@ -11,33 +12,33 @@ shared Rust/WASM engine. The repository is a small monorepo: the root is the
 JS wrapper, and `packages/tree-sitter-asciimath` contains the grammar, Rust
 converter and native bindings.
 
-## What changed from the first slice
+## What is implemented
 
-The main `toLatex` path is now **the existing Rust converter compiled to
-WASM**, not a TypeScript reimplementation. Parsing and conversion both happen
-inside one self-contained WASM module:
+Both conversion paths use the Rust parser compiled to WASM. LaTeX uses the
+existing `to_latex.rs` converter. Presentation MathML (MathML Core) is produced
+from that LaTeX output by the MIT-licensed `math-core` crate inside the same
+WASM module:
 
 ```text
 AsciiMath string
-    → Rust `convert_to_latex()` (tree-sitter parser + to_latex.rs)
-    → LaTeX string
+    → tree-sitter parser
+      → to_latex.rs → LaTeX string
+      → to_mathml.rs (math-core) → Presentation MathML
 ```
 
-There is no tree/pointer crossing the JS/WASM boundary. The module does not
-depend on WASI or `web-tree-sitter` at runtime. It covers all 166 current
-upstream `common_cases.yml` cases exactly:
+There is no tree/pointer crossing the JS/WASM boundary and no runtime
+`web-tree-sitter` dependency. The LaTeX path matches all 166 current upstream
+`common_cases.yml` cases exactly, and all 166 convert to MathML:
 
 ```text
 Upstream common cases: 166
 Exact legacy LaTeX matches: 166
+MathML conversions: 166
 ```
 
-The previous TypeScript `CST → semantic → LaTeX` path has been removed as a
-rendering path. The TypeScript lowering remains only as an **optional
-experimental MathJSON export** under a separate entry point. It currently
-covers 43 of the same 166 inputs; unsupported cases return diagnostics and
-never block or replace the Rust LaTeX path. It is also validated independently
-against the 29 upstream grammar-tree cases.
+The earlier experimental TypeScript MathJSON export has been removed. Its
+separate parser, lowering, grammar WASM and dependency were the bulk of the
+optional footprint. MathML replaces it as the secondary output.
 
 ## Install and use
 
@@ -57,11 +58,16 @@ const result = am.tryToLatex('\\sum_(n=1)^(+oo) 1/n^2 = pi^2/6');
 
 result.latex;       // "\\sum_{n = 1}^{+ \\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}"
 result.diagnostics; // []
+
+const mathml = am.tryToMathML('sqrt x^3');
+mathml.mathml; // '<math xmlns="http://www.w3.org/1998/Math/MathML" ...>...</math>'
 ```
 
 `tryToLatex(source)` is non-throwing and returns `{ source, latex, diagnostics }`.
-`toLatex(source)` returns the string directly and throws
-`AsciiMathConversionError` for invalid input or a conversion failure.
+`toLatex(source)` returns the string directly. `tryToMathML(source)` returns
+`{ source, mathml, diagnostics }`, and `toMathML(source)` returns the string.
+The throwing methods raise `AsciiMathConversionError` for invalid input or a
+conversion failure.
 
 In a browser, pass the WASM URL explicitly. The Solid playground does this
 (Vite turns the `?url` import into a hashed asset):
@@ -78,31 +84,26 @@ In Node the default file URL is loaded with `node:fs/promises`; in browsers
 wasm-bindgen uses `fetch`. Initialization is async; conversion after
 initialization is synchronous.
 
-### Optional MathJSON
+### Presentation MathML
 
-MathJSON is a separate, optional output produced by the earlier TypeScript
-lowering. It is not an intermediate representation of the Rust LaTeX
-converter:
+MathML output is a single `<math>` element with
+`xmlns="http://www.w3.org/1998/Math/MathML"` and `display="block"`. It targets
+MathML Core so browsers can render it natively without KaTeX or MathJax:
 
 ```ts
-import { createMathJsonConverter } from 'asciimath-interop/mathjson';
-
-const converter = await createMathJsonConverter();
-converter.toMathJSON('x^2'); // ["Power", "x", 2]
-converter.tryToMathJSON('[[1,2],[3,4]]');
-// { mathJson: null, diagnostics: [{ code: "unsupported-syntax", ... }], ... }
+am.toMathML('x^2');
+// <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><mi>x</mi><mn>2</mn></msup></math>
 ```
 
-This entry point is the only part needing `web-tree-sitter`, the grammar WASM
-and the vendored grammar corpus. It currently handles the small subset in
-`src/lower.ts`; extending it is independent work. Presentation-only constructs
-such as colors and text do not belong in the MathJSON payload.
+MathML is derived from the same Rust LaTeX output, so constructs emitted by
+`tex"..."` are limited to those understood by `math-core`. This is a
+display-oriented Presentation MathML output, not Content MathML.
 
 ### CLI
 
 ```sh
 npm run cli -- to-latex 'x^2'
-npm run cli -- to-mathjson 'a/b'
+npm run cli -- to-mathml 'a/b'
 printf 'sqrt x' | npm run cli -- to-latex
 ```
 
@@ -113,18 +114,17 @@ After `npm run build`, use `node dist/cli.js ...`.
 - `vendor/rust-wasm/` — generated by
   `packages/tree-sitter-asciimath/bindings/wasm/build.sh` using
   `wasm-bindgen --target web`; it contains `asciimath.js`,
-  `asciimath.d.ts`, and `asciimath_bg.wasm`. The WASM is ~1.4 MB. See
+  `asciimath.d.ts`, and `asciimath_bg.wasm`. The WASM is ~1.6 MB. See
   `vendor/rust-wasm/PROVENANCE.md`.
 - `packages/tree-sitter-asciimath/` — the former standalone repository,
   including its full Git history. It has the grammar source (`grammar.js`),
   generated parser sources, compiled grammar WASM, symbol config, Rust
   converter, native bindings and the 29 upstream grammar corpus cases.
 - `src/ascii-math.ts`, `src/wasm.ts` — primary Rust WASM wrapper and API.
-- `src/mathjson.ts`, `src/lower.ts` — optional TypeScript semantic lowering.
 - `playground/` — the Solid 2 + Vite + KaTeX single-page demo. It has no
-  router and imports the library from `src/`. The KaTeX preview and the
-  optional lazily loaded MathJSON tab both use the same converter API that
-  package users call. The cheat sheet is generated from the grammar's
+  router and imports the library from `src/`. Its LaTeX tab previews with
+  KaTeX and its MathML tab previews with the browser's native MathML
+  renderer. The cheat sheet is generated from the grammar's
   `symbols-config.json` (only entries accepted by the converter and KaTeX are
   shown) and clicking an item puts it back in the editor.
   `npm run dev:playground` starts it at
@@ -132,13 +132,14 @@ After `npm run build`, use `node dist/cli.js ...`.
 - `test/latex.test.ts` — all 166 corpus cases through the Rust WASM.
 - `test/grammar.test.ts` — all 29 upstream syntax-tree cases through the
   grammar WASM.
-- `test/mathjson.test.ts` — optional semantic output and its narrower support.
+- `test/mathml.test.ts` — Presentation MathML structures, all 166 corpus
+  inputs, and structured failures.
 
 The Rust engine lives in one place:
 `packages/tree-sitter-asciimath/bindings/rust/lib.rs` exposes
-`convert_to_latex(input: &str)`. The native FFI and the WASM export call the
-same core; the old `to_latex.rs` algorithm is unchanged. Regenerate the
-JS/WASM package from the repository root with:
+`convert_to_latex(input: &str)` and `convert_to_mathml(input: &str)`. The
+native FFI exposes `convert_to_latex`; both functions are exported to WASM.
+Regenerate the JS/WASM package from the repository root with:
 
 ```sh
 cd packages/tree-sitter-asciimath
@@ -172,12 +173,13 @@ npm run build
 1. cleans `dist/` and `playground/dist/`;
 2. compiles TypeScript to `dist/` (the JS API, declarations and CLI);
 3. builds the Solid 2 playground with Vite into `playground/dist/` (the
-   KaTeX fonts, WASM inputs and lazy MathJSON chunk are emitted as hashed
-   assets next to `index.html`).
+   KaTeX fonts and WASM inputs are emitted as hashed assets next to
+   `index.html`).
 
 The main web artifacts are `dist/index.js`, `dist/index.d.ts` and
-`vendor/rust-wasm/asciimath_bg.wasm`. The optional subpath also needs the
-checked-in `packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm`.
+`vendor/rust-wasm/asciimath_bg.wasm`. The checked-in
+`packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm` is development-only
+(it drives the grammar-tree tests) and is not included in the npm tarball.
 Playground source is not included in the npm tarball; it is a development app
 and a deployable static site under `playground/dist/`.
 
@@ -187,9 +189,9 @@ Run the demo and its checks:
 npm run preview          # http://127.0.0.1:4173
 npm run dev:playground   # Vite dev server at http://127.0.0.1:3000
 npm run build:playground # only rebuild the Solid playground
-npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
+npm test                 # grammar trees + Rust WASM LaTeX/MathML
 npm run test:browser     # builds again, then opens the page in headless Chrome
-npm run corpus:status    # 166-case Rust/WASM match + optional MathJSON count
+npm run corpus:status    # 166-case Rust/WASM LaTeX match
 npm pack --dry-run       # inspect what a future npm package would contain
 ```
 
@@ -278,16 +280,16 @@ npm run ts:prepare       # regenerate identifiers/ from symbols-config.json
 npm run ts:generate      # regenerate src/parser.c, grammar.json and node-types.json
 npm run ts:test          # the 29 grammar-tree checks
 
-# Optional: rebuild the parser-only grammar WASM used by optional MathJSON
-# and by tree-sitter editor integrations.
+# Rebuild the parser-only grammar WASM used by the grammar-tree tests and
+# tree-sitter editor integrations. It is not shipped in the npm tarball.
 PATH="/path/to/emsdk/upstream/emscripten:$PATH" npm run ts:build:wasm -- -o tree-sitter-asciimath.wasm
 ```
 
 Then return to the repository root and run `npm run build:wasm` so the Rust
 converter includes the regenerated `src/parser.c`. The standalone grammar WASM
-and the Rust converter WASM are different artifacts: the former is used by
-`web-tree-sitter` for optional MathJSON/grammar checks, the latter contains
-both parsing and LaTeX conversion for the main API.
+and the Rust converter WASM are different artifacts: the former is used by the
+development grammar-tree tests and tree-sitter editor integrations, the latter
+contains parsing plus LaTeX and MathML conversion for the main API.
 
 ### Lint and format
 
@@ -306,8 +308,8 @@ npm run format           # oxfmt --write .
 ### Checks and outputs
 
 ```sh
-npm run check            # oxlint + oxfmt check + TypeScript checks + node:test (46 tests)
-npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
+npm run check            # oxlint + oxfmt check + TypeScript checks + node:test (37 tests)
+npm run test:rust        # cargo test in packages/tree-sitter-asciimath (5 tests)
 npm run test:grammar     # only the 29 grammar-tree checks
 npm run test:browser     # builds and smoke-tests the Solid playground in headless Chrome
 npm run corpus:status    # must report 166/166 exact legacy LaTeX matches
@@ -325,8 +327,8 @@ npm run corpus:status
 `test:browser` builds first; if no Chrome/Chromium is available, install it
 with the Playwright command above or set `CHROME_PATH`.
 
-The browser smoke test exercises the real single-page flow: WASM boot,
-KaTeX rendering, updating the input, lazy MathJSON tab loading, an invalid
+The browser smoke test exercises the real single-page flow: WASM boot, KaTeX
+rendering, MathML output and native preview, updating the input, an invalid
 formula diagnostic, and choosing a symbol from the cheat sheet. The Vite dev
 server and playground use root
 `node_modules`; there is no second nested package to install.

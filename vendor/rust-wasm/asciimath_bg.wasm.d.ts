@@ -11,6 +11,7 @@ export const ffi_string_len: (a: number) => number;
 export const free_ffi_string: (a: number) => void;
 export const reexport_tree_sitter_asciimath: () => number;
 export const toLatex: (a: number, b: number) => [number, number, number, number];
+export const toMathML: (a: number, b: number) => [number, number, number, number];
 export const __wbindgen_externrefs: WebAssembly.Table;
 export const __wbindgen_malloc: (a: number, b: number) => number;
 export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

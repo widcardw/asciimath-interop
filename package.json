@@ -1,11 +1,11 @@
 {
   "name": "asciimath-interop",
   "version": "0.1.0",
-  "description": "Original AsciiMath to LaTeX through Rust WASM, with optional MathJSON export",
+  "description": "Original AsciiMath to LaTeX and MathML through Rust WASM",
   "keywords": [
     "asciimath",
     "latex",
-    "mathjson"
+    "mathml"
   ],
   "homepage": "https://github.com/widcardw/asciimath-interop#readme",
   "bugs": {
@@ -22,8 +22,7 @@
   },
   "files": [
     "dist",
-    "vendor/rust-wasm",
-    "packages/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
+    "vendor/rust-wasm"
   ],
   "type": "module",
   "types": "./dist/index.d.ts",
@@ -31,10 +30,6 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./mathjson": {
-      "types": "./dist/mathjson.d.ts",
-      "import": "./dist/mathjson.js"
     }
   },
   "scripts": {
@@ -55,9 +50,6 @@
     "prepack": "npm run check && npm run build",
     "check": "npm run lint && npm run format:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p playground/tsconfig.json && npm test"
   },
-  "dependencies": {
-    "web-tree-sitter": "^0.27.3"
-  },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.6",
@@ -73,6 +65,7 @@
     "solid-js": "^2.0.6",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "web-tree-sitter": "^0.27.3"
   }
 }

@@ -1,6 +1,6 @@
 [package]
 name = "tree-sitter-asciimath"
-description = "AsciiMath grammar for tree-sitter with Rust LaTeX conversion"
+description = "AsciiMath grammar for tree-sitter with Rust LaTeX and MathML conversion"
 version = "0.1.0"
 authors = ["widcardw <widcardw@foxmail.com>"]
 license = "MIT"
@@ -37,6 +37,7 @@ default = []
 wasm = ["dep:wasm-bindgen"]
 
 [dependencies]
+math-core = "=0.7.0"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_derive = "1.0.228"
 serde_json = "1.0.145"
