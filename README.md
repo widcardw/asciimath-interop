@@ -118,7 +118,10 @@ After `npm run build`, use `node dist/cli.js ...`.
 - `playground/` — the Solid 2 + Vite + KaTeX single-page demo. It has no
   router and imports the library from `src/`. The KaTeX preview and the
   optional lazily loaded MathJSON tab both use the same converter API that
-  package users call. `npm run dev:playground` starts it at
+  package users call. The cheat sheet is generated from the grammar's
+  `symbols-config.json` (only entries accepted by the converter and KaTeX are
+  shown) and clicking an item puts it back in the editor.
+  `npm run dev:playground` starts it at
   `http://127.0.0.1:3000`.
 - `test/latex.test.ts` — all 163 corpus cases through the Rust WASM.
 - `test/grammar.test.ts` — all 26 upstream syntax-tree cases through the
@@ -303,6 +306,7 @@ npm run corpus:status
 with the Playwright command above or set `CHROME_PATH`.
 
 The browser smoke test exercises the real single-page flow: WASM boot,
-KaTeX rendering, updating the input, lazy MathJSON tab loading, and an invalid
-formula diagnostic. The Vite dev server and playground use root
+KaTeX rendering, updating the input, lazy MathJSON tab loading, an invalid
+formula diagnostic, and choosing a symbol from the cheat sheet. The Vite dev
+server and playground use root
 `node_modules`; there is no second nested package to install.

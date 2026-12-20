@@ -9,6 +9,7 @@ import {
 import katex from 'katex';
 import type { AsciiMath } from '../../src/index.js';
 import type { MathJsonConverter } from '../../src/mathjson.js';
+import CheatSheet from './CheatSheet';
 import { DEFAULT_INPUT, EXAMPLES } from './examples';
 
 type Theme = 'light' | 'dark';
@@ -118,6 +119,15 @@ export default function App(props: { am: AsciiMath }) {
     if (next === 'mathjson') void loadMathJson();
   }
 
+  function pickFromCheatSheet(code: string): void {
+    selectExample(code);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('.workspace')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+
   function loadMathJson(): Promise<void> {
     if (mathJsonConverter()) return Promise.resolve();
     if (mathJsonLoad) return mathJsonLoad;
@@ -179,6 +189,7 @@ export default function App(props: { am: AsciiMath }) {
         </a>
         <div class="topbar-actions">
           <span class="tech-badge"><span class="badge-dot" />Rust + WASM</span>
+          <a class="nav-link" href="#cheatsheet">速查表</a>
           <a
             class="icon-link"
             href="https://github.com/widcardw/asciimath-interop"
@@ -362,6 +373,8 @@ export default function App(props: { am: AsciiMath }) {
             </Show>
           </div>
         </section>
+
+        <CheatSheet am={props.am} onPick={pickFromCheatSheet} />
 
         <footer class="footer">
           <span>Rust 解析器 + <code>to_latex.rs</code> → WebAssembly</span>

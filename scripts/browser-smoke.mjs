@@ -90,6 +90,17 @@ try {
   );
   assert.ok(await page.locator('.diagnostics').isVisible());
 
+  await page.locator('.cheat-category', { hasText: '希腊字母' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.cheat-item').length === 51);
+  await page.locator('.cheat-search input').fill('alpha');
+  await page.waitForFunction(() => document.querySelectorAll('.cheat-item').length === 2);
+  await page.locator('.cheat-item', { hasText: 'alpha' }).first().click();
+  await page.waitForFunction(() => document.querySelector('#asciimath-input')?.value === 'alpha');
+  await page.locator('#tab-latex').click();
+  await page.waitForFunction(
+    () => document.querySelector('#latex-output')?.textContent === '\\alpha',
+  );
+
   const themeBefore = await page.locator('html').getAttribute('data-theme');
   await page.locator('.icon-button').click();
   assert.notEqual(await page.locator('html').getAttribute('data-theme'), themeBefore);
