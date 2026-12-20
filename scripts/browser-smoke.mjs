@@ -83,6 +83,12 @@ try {
     { timeout: 15_000 },
   );
   assert.equal(await page.locator('.preview-expression math').count(), 1);
+  assert.match(
+    await page.locator('.preview-expression math').evaluate((element) => {
+      return getComputedStyle(element).display;
+    }),
+    /math/,
+  );
   assert.equal(await page.locator('.preview-expression math msup mn').textContent(), '2');
   assert.ok(
     (await page.locator('#mathml-output').textContent())?.startsWith(

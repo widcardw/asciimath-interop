@@ -441,10 +441,6 @@ button {
   text-align: center;
 }
 
-.preview-expression-mathml math {
-  display: block;
-}
-
 .preview-placeholder {
   max-width: 300px;
   color: var(--muted);
