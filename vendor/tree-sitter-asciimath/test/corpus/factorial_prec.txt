@@ -1,0 +1,53 @@
+==================
+Factorial precedence
+==================
+
+root(sqrt(n!))(1/x!!)
+
+---
+
+(source_file
+  (simple_expression
+    (binary_expr
+      (binary_symbols
+        (root))
+      (simple_expression
+        (bracket_expr
+          (left_bracket
+            (lparen))
+          (simple_expression
+            (unary_expr
+              (unary_symbols
+                (sqrt))
+              (simple_expression
+                (bracket_expr
+                  (left_bracket
+                    (lparen))
+                  (simple_expression
+                    (factorial_expr
+                      (simple_expression
+                        (identifier))
+                      (factorial_symbols
+                        (factorial))))
+                  (right_bracket
+                    (rparen))))))
+          (right_bracket
+            (rparen))))
+      (simple_expression
+        (bracket_expr
+          (left_bracket
+            (lparen))
+          (simple_expression
+            (binary_frac
+              (simple_expression
+                (number_symbol))
+              (binary_mid_symbols
+                (slash_div))
+              (simple_expression
+                (factorial_expr
+                  (simple_expression
+                    (identifier))
+                  (factorial_symbols
+                    (double_factorial))))))
+          (right_bracket
+            (rparen)))))))

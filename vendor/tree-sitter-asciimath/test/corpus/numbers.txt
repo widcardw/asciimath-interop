@@ -1,0 +1,24 @@
+==================
+Basic numbers
+==================
+
+42
+3.14159
+0.5
+100
+varepsilon
+
+---
+
+(source_file
+  (simple_expression
+    (number_symbol))
+  (simple_expression
+    (number_symbol))
+  (simple_expression
+    (number_symbol))
+  (simple_expression
+    (number_symbol))
+  (simple_expression
+    (greek_letters
+      (varepsilon))))

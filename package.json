@@ -1,0 +1,50 @@
+{
+  "name": "asciimath-interop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Original AsciiMath parsing and LaTeX/MathJSON conversion",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "asciimath-interop": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "vendor/tree-sitter-asciimath/tree-sitter-asciimath.wasm"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-demo.mjs",
+    "test": "tsx --test test/*.test.ts",
+    "test:grammar": "tsx --test test/grammar.test.ts",
+    "test:browser": "npm run build && node scripts/browser-smoke.mjs",
+    "cli": "tsx src/cli.ts",
+    "corpus:status": "tsx scripts/corpus-status.ts",
+    "preview": "node scripts/serve-demo.mjs",
+    "check": "tsc --noEmit -p tsconfig.json && npm test"
+  },
+  "keywords": [
+    "asciimath",
+    "latex",
+    "mathjson"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "web-tree-sitter": "^0.27.3"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.10.1",
+    "esbuild": "^0.25.12",
+    "js-yaml": "^5.6.1",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,15 @@
+==================
+Simple number and variable
+==================
+
+42
+alpha
+
+---
+
+(source_file
+  (simple_expression
+    (number_symbol))
+  (simple_expression
+    (greek_letters
+      (alpha))))

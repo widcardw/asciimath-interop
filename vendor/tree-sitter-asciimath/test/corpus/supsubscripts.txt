@@ -1,0 +1,139 @@
+==================
+Supscripts and subscripts
+==================
+
+a_i^j + b_k^l
+x_1^2 * y_3^4
+sum_(i=1)^n a_i^2
+
+---
+
+(source_file
+  (subscript_superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier)))
+  (simple_expression
+    (right_associative_operators
+      (plus)))
+  (subscript_superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier)))
+  (subscript_superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (number_symbol))
+    (simple_expression
+      (number_symbol)))
+  (simple_expression
+    (math_operators
+      (cdot)))
+  (subscript_superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (number_symbol))
+    (simple_expression
+      (number_symbol)))
+  (subscript_superscript
+    (simple_expression
+      (math_constants
+        (sum)))
+    (simple_expression
+      (bracket_expr
+        (left_bracket
+          (lparen))
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (math_operators
+            (equals)))
+        (simple_expression
+          (number_symbol))
+        (right_bracket
+          (rparen))))
+    (simple_expression
+      (identifier)))
+  (subscript_superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (number_symbol))))
+
+==================
+Superscript or Subscript
+==================
+
+e^x
+a_1
+
+---
+
+(source_file
+  (superscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (identifier)))
+  (subscript
+    (simple_expression
+      (identifier))
+    (simple_expression
+      (number_symbol))))
+
+==================
+Scripts with division
+==================
+
+e^x/2
+a_1^2/3
+b_1/4
+
+---
+
+(source_file
+  (simple_expression
+    (binary_frac
+      (superscript
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (identifier)))
+      (binary_mid_symbols
+        (slash_div))
+      (simple_expression
+        (number_symbol))))
+  (simple_expression
+    (binary_frac
+      (subscript_superscript
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (number_symbol))
+        (simple_expression
+          (number_symbol)))
+      (binary_mid_symbols
+        (slash_div))
+      (simple_expression
+        (number_symbol))))
+  (simple_expression
+    (binary_frac
+      (subscript
+        (simple_expression
+          (identifier))
+        (simple_expression
+          (number_symbol)))
+      (binary_mid_symbols
+        (slash_div))
+      (simple_expression
+        (number_symbol)))))
