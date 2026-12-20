@@ -543,3 +543,9 @@
 
 - input: x!!/2
   expected: \frac{x!!}{2}
+
+- input: sqrt x^3
+  expected: \sqrt{x^{3}}
+
+- input: root 4 x^5
+  expected: \sqrt[4]{x^{5}}

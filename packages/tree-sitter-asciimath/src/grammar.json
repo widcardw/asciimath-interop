@@ -3659,6 +3659,38 @@
         ]
       }
     },
+    "inner_frozen": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\\)]+"
+        }
+      }
+    },
+    "_scriptable_expression": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "simple_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "superscript"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "subscript"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "subscript_superscript"
+        }
+      ]
+    },
     "unary_expr": {
       "type": "PREC_LEFT",
       "value": 16,
@@ -3671,20 +3703,9 @@
           },
           {
             "type": "SYMBOL",
-            "name": "simple_expression"
+            "name": "_scriptable_expression"
           }
         ]
-      }
-    },
-    "inner_frozen": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[^\\)]+"
-        }
       }
     },
     "unaryFrozen_expr": {
@@ -3781,11 +3802,11 @@
           },
           {
             "type": "SYMBOL",
-            "name": "simple_expression"
+            "name": "_scriptable_expression"
           },
           {
             "type": "SYMBOL",
-            "name": "simple_expression"
+            "name": "_scriptable_expression"
           }
         ]
       }
@@ -4334,6 +4355,10 @@
     [
       "matrix_row_expr",
       "bracket_expr"
+    ],
+    [
+      "_scriptable_expression",
+      "_intermediate_expression"
     ]
   ],
   "precedences": [],

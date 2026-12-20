@@ -73,7 +73,7 @@ test.before(async () => {
 });
 
 test('the upstream corpus is present', () => {
-  assert.equal(cases.length, 26);
+  assert.equal(cases.length, 28);
 });
 
 for (const corpusCase of cases) {

@@ -24,20 +24,20 @@ AsciiMath string
 ```
 
 There is no tree/pointer crossing the JS/WASM boundary. The module does not
-depend on WASI or `web-tree-sitter` at runtime. It covers all 163 current
+depend on WASI or `web-tree-sitter` at runtime. It covers all 165 current
 upstream `common_cases.yml` cases exactly:
 
 ```text
-Upstream common cases: 163
-Exact legacy LaTeX matches: 163
+Upstream common cases: 165
+Exact legacy LaTeX matches: 165
 ```
 
 The previous TypeScript `CST → semantic → LaTeX` path has been removed as a
 rendering path. The TypeScript lowering remains only as an **optional
 experimental MathJSON export** under a separate entry point. It currently
-covers 41 of the same 163 inputs; unsupported cases return diagnostics and
+covers 43 of the same 165 inputs; unsupported cases return diagnostics and
 never block or replace the Rust LaTeX path. It is also validated independently
-against the 26 upstream grammar-tree cases.
+against the 28 upstream grammar-tree cases.
 
 ## Install and use
 
@@ -112,7 +112,7 @@ After `npm run build`, use `node dist/cli.js ...`.
 - `packages/tree-sitter-asciimath/` — the former standalone repository,
   including its full Git history. It has the grammar source (`grammar.js`),
   generated parser sources, compiled grammar WASM, symbol config, Rust
-  converter, native bindings and the 26 upstream grammar corpus cases.
+  converter, native bindings and the 28 upstream grammar corpus cases.
 - `src/ascii-math.ts`, `src/wasm.ts` — primary Rust WASM wrapper and API.
 - `src/mathjson.ts`, `src/lower.ts` — optional TypeScript semantic lowering.
 - `playground/` — the Solid 2 + Vite + KaTeX single-page demo. It has no
@@ -123,8 +123,8 @@ After `npm run build`, use `node dist/cli.js ...`.
   shown) and clicking an item puts it back in the editor.
   `npm run dev:playground` starts it at
   `http://127.0.0.1:3000`.
-- `test/latex.test.ts` — all 163 corpus cases through the Rust WASM.
-- `test/grammar.test.ts` — all 26 upstream syntax-tree cases through the
+- `test/latex.test.ts` — all 165 corpus cases through the Rust WASM.
+- `test/grammar.test.ts` — all 28 upstream syntax-tree cases through the
   grammar WASM.
 - `test/mathjson.test.ts` — optional semantic output and its narrower support.
 
@@ -183,7 +183,7 @@ npm run dev:playground   # Vite dev server at http://127.0.0.1:3000
 npm run build:playground # only rebuild the Solid playground
 npm test                 # grammar trees + Rust WASM LaTeX + optional MathJSON
 npm run test:browser     # builds again, then opens the page in headless Chrome
-npm run corpus:status    # 163-case Rust/WASM match + optional MathJSON count
+npm run corpus:status    # 165-case Rust/WASM match + optional MathJSON count
 npm pack --dry-run       # inspect what a future npm package would contain
 ```
 
@@ -270,7 +270,7 @@ cd packages/tree-sitter-asciimath
 npm ci
 npm run ts:prepare       # regenerate identifiers/ from symbols-config.json
 npm run ts:generate      # regenerate src/parser.c, grammar.json and node-types.json
-npm run ts:test          # the 26 grammar-tree checks
+npm run ts:test          # the 28 grammar-tree checks
 
 # Optional: rebuild the parser-only grammar WASM used by optional MathJSON
 # and by tree-sitter editor integrations.
@@ -286,11 +286,11 @@ both parsing and LaTeX conversion for the main API.
 ### Checks and outputs
 
 ```sh
-npm run check            # tsc --noEmit + node:test (42 tests)
+npm run check            # tsc --noEmit + node:test (44 tests)
 npm run test:rust        # cargo test in packages/tree-sitter-asciimath (3 tests)
-npm run test:grammar     # only the 26 grammar-tree checks
+npm run test:grammar     # only the 28 grammar-tree checks
 npm run test:browser     # builds and smoke-tests the Solid playground in headless Chrome
-npm run corpus:status    # must report 163/163 exact legacy LaTeX matches
+npm run corpus:status    # must report 165/165 exact legacy LaTeX matches
 ```
 
 A full release-style verification is:

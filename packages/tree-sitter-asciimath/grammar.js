@@ -30,6 +30,7 @@ module.exports = grammar({
   conflicts: $ => [
     [$._expression],
     [$.matrix_row_expr, $.bracket_expr],
+    [$._scriptable_expression, $._intermediate_expression],
   ],
   rules: {
     source_file: $ => optional(choice($._expression, $.multiline_expr)),
@@ -142,17 +143,26 @@ module.exports = grammar({
         ),
       ),
 
+    inner_frozen: _ => token.immediate(prec(1, /[^\)]+/)),
+
+    // Unary and binary operators can take a scripted simple expression as an
+    // argument: sqrt x^3 means sqrt(x^3), and root 4 x^5 means root(4, x^5).
+    _scriptable_expression: $ => choice(
+      $.simple_expression,
+      $.superscript,
+      $.subscript,
+      $.subscript_superscript,
+    ),
+
     // Unary expressions
     unary_expr: $ =>
       prec.left(
         my_precs.unary,
         seq(
           $.unary_symbols,
-          $.simple_expression,
+          $._scriptable_expression,
         ),
       ),
-
-    inner_frozen: _ => token.immediate(prec(1, /[^\)]+/)),
 
     unaryFrozen_expr: $ => prec.left(
       my_precs.unary,
@@ -183,8 +193,8 @@ module.exports = grammar({
         my_precs.binary,
         seq(
           $.binary_symbols,
-          $.simple_expression,
-          $.simple_expression,
+          $._scriptable_expression,
+          $._scriptable_expression,
         ),
       ),
 

@@ -37,13 +37,13 @@
   "author": "widcardw",
   "license": "MIT",
   "dependencies": {
-    "node-addon-api": "^8.5.0",
+    "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4",
-    "tree-sitter": "^0.25.0",
-    "tree-sitter-cli": "^0.25.10"
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-cli": "^0.27.3"
   },
   "devDependencies": {
-    "jest": "^30.2.0",
-    "js-yaml": "^4.1.1"
+    "jest": "^30.5.2",
+    "js-yaml": "^5.6.1"
   }
 }

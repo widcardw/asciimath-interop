@@ -145,6 +145,18 @@
         {
           "type": "simple_expression",
           "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
+          "named": true
         }
       ]
     }
@@ -2212,6 +2224,18 @@
       "types": [
         {
           "type": "simple_expression",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "subscript_superscript",
+          "named": true
+        },
+        {
+          "type": "superscript",
           "named": true
         },
         {
